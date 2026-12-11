@@ -6,7 +6,7 @@ _Rust core team lead, blockchain. Rust/C++/Go developer from Ukraine, living in 
 
 Rust core team lead at [Fuel](https://fuel.network): I lead its client team of 5–8 engineers. The team builds [`fuel-core`](https://github.com/FuelLabs/fuel-core), the [FuelVM](https://github.com/FuelLabs/fuel-vm) and its [specification](https://github.com/FuelLabs/fuel-specs), which run the Fuel mainnet, live since October 2024.
 In blockchain since 2018; at Fuel since 2022, leading its client team since 2023 and on call for its live networks.
-In 2025-2026, I built the backend of [o2](https://o2.app), the order-book exchange on Fuel, with over $1.7B traded ([DefiLlama](https://defillama.com/dexs/o2-exchange)).
+In 2025-2026, I built most of the backend of [o2](https://o2.app), the order-book exchange on Fuel, with over $1.7B traded ([DefiLlama](https://defillama.com/dexs/o2-exchange)).
 
 ## 🔧 Skills
 
@@ -28,7 +28,7 @@ As the team lead, I:
 - Run the team day to day (board and issues, 1:1s, retros) and have reviewed nearly 1,000 of my colleagues' PRs in [fuel-core](https://github.com/FuelLabs/fuel-core/pulls?q=is%3Apr+reviewed-by%3Axgreenx+-author%3Axgreenx+-author%3Aapp%2Fdependabot+-author%3Aapp%2Fgithub-actions+-author%3Aapp%2Ffuel-service-user) and [fuel-vm](https://github.com/FuelLabs/fuel-vm/pulls?q=is%3Apr+reviewed-by%3Axgreenx+-author%3Axgreenx+-author%3Aapp%2Fdependabot+-author%3Aapp%2Fgithub-actions+-author%3Aapp%2Ffuel-service-user); in 25 of them I wrote the base of the change in the author's branch, for example [multi-get](https://github.com/FuelLabs/fuel-core/pull/2419), [the balances index](https://github.com/FuelLabs/fuel-core/pull/2465) and [the coins-to-spend codec](https://github.com/FuelLabs/fuel-core/pull/2529).
 
 As a developer, I:
-- Built the backend of [o2](https://o2.app), the exchange with on-chain order books on Fuel, in 2025-2026; it syncs chain events at ~1.2k blocks per second. For it, I gave `fuel-core` [one stream of new and old blocks](https://github.com/FuelLabs/fuel-core/pull/3166) and [read storage split from write storage](https://github.com/FuelLabs/fuel-core/pull/3164).
+- Built most of [o2](https://defillama.com/dexs/o2-exchange)'s backend, the exchange with on-chain order books on Fuel: rewrote it twice as the design changed, and wrote about two-thirds of its current Rust code. It syncs chain events at ~1.2k blocks per second; for it, I gave `fuel-core` [one stream of new and old blocks](https://github.com/FuelLabs/fuel-core/pull/3166) and [read storage split from write storage](https://github.com/FuelLabs/fuel-core/pull/3164).
 - Cut sync of 2M blocks from 4 hours to 20 minutes with [parallel block sync](https://github.com/FuelLabs/fuel-core/pull/1916); a [RocksDB LRU cache of uncompressed rows](https://github.com/FuelLabs/fuel-core/pull/1141) made object loads 2x faster, and contract deserialization fell from 53% to 10% of load time.
 - [Implemented forkless upgrades](https://github.com/FuelLabs/fuel-core/pull/1716) of the chain through an on-chain [`Upgrade` transaction](https://github.com/FuelLabs/fuel-vm/pull/707), with [compatibility tests](https://github.com/FuelLabs/fuel-core/pull/1895) between old and new node versions.
 - Built the first prototype of Fuel's fault proving ([prover-poc](https://github.com/FuelLabs/prover-poc)): the unmodified `fuel-core` executor, [made `no_std`](https://github.com/FuelLabs/fuel-core/pull/2040), validates a real block inside the SP1 zkVM; the team's RISC Zero and SP1 prototypes followed.
