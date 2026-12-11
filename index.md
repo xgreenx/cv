@@ -1,6 +1,6 @@
 # Anatolii Osetsymskyi
 
-_Rust/C++/GO Software and Blockchain Developer, Live in Amsterdam, Netherlands. A resident of Ukraine_  🇺🇦
+_Rust/C++/GO Software and Blockchain Developer, Living in Portugal. A resident of Ukraine_  🇺🇦
 
 [Email](mailto:xgreenx9999@gmail.com) / [LinkedIn](https://www.linkedin.com/in/aostesymskyi/) / [GitHub](https://github.com/xgreenx) / [Telegram](https://t.me/xgreenx99) / +380663944720
 
