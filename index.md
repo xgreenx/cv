@@ -1,6 +1,6 @@
 # Anatolii Osetsymskyi
 
-_Rust core team lead, blockchain. Rust/C++/Go developer, living in Amsterdam, Netherlands. A resident of Ukraine_  🇺🇦
+_Rust core team lead, blockchain. Rust/C++/Go developer, living in Portugal. A resident of Ukraine_  🇺🇦
 
 [Email](mailto:xgreenx9999@gmail.com) / [LinkedIn](https://www.linkedin.com/in/aostesymskyi/) / [GitHub](https://github.com/xgreenx) / [Telegram](https://t.me/xgreenx99) / +380663944720
 
