@@ -41,10 +41,10 @@ I worked on several projects for portfolio companies related to ink! and substra
 - Designed the architecture of substrate-based blockchain with inner yield protocols.
 - Decreased the size of smart contracts (10-15%) to improve on-chain performance.
 - Designed and implemented standards of [Fungible](https://github.com/w3f/PSPs/blob/master/PSPs/psp-22.md), [Non-Fungible](https://github.com/w3f/PSPs/blob/master/PSPs/psp-34.md), and [Multi tokens](https://github.com/w3f/PSPs/blob/master/PSPs/drafts/psp-35.md) to unify the interface for the WASM smart contract ecosystem.
-- Optimized (x25) the Graph indexer for PancakeSwap to process transactions with the speed of the binance smart chain.
+- Optimized (x25) the Graph indexer for PancakeSwap to process transactions with the speed of the BNB Smart Chain.
 - Technical interviewer for a dozen candidates. Not to say I enjoy this, but I can quickly understand if a candidate fits a technical role.
 
-**GO/C++/Rust Core Blockchain Developer** [ProximaX](https://www.proximax.io) _(April 2020 - April 2021)_
+**Go/C++/Rust Core Blockchain Developer** [ProximaX](https://www.proximax.io) _(April 2020 - April 2021)_
 
 The main idea of the project is decentralized storage (DFMS written on Golang) built on top of
 the blockchain (C++) with an execution layer for smart contracts (WASM Rust/TS Assemblyscript).
@@ -65,7 +65,7 @@ the blockchain (C++) with an execution layer for smart contracts (WASM Rust/TS A
   - vulnerabilities related to DDoS
   - invalid transaction propagation
 
-**C++/GO Blockchain Developer** [482.solutions](https://482.solutions) _(August 2018 - April 2020)_
+**C++/Go Blockchain Developer** [482.solutions](https://482.solutions) _(August 2018 - April 2020)_
 
 It was a company where I started work with blockchain.
 The main project was the customization and updating of the NEM blockchain,
@@ -73,7 +73,7 @@ adding new features, new plugins, performance testing, and optimizations.
 Side projects were related to the integration of the blockchain with IoT.
 - Added metrics into the code and created a framework for performance testing of the blockchain.
   Based on the results of the testing:
-  - Optimized the processing of common transactions(x3) and custom transactions(x1.5).
+  - Optimized the processing of common transactions (x3) and custom transactions (x1.5).
   - Found and fixed several bugs with race conditions and reported them to the NEM team.
   - Found vulnerability with DDoS protection against invalid transactions that we fixed by changing the token economic model.
   - Those metrics and that framework were used during network upgrades to find and fix regressions.
