@@ -10,7 +10,7 @@ I'm the [top committer](https://github.com/FuelLabs/fuel-core/graphs/contributor
 
 In 2025–2026 I built the backend of [o2](https://o2.app), the order-book exchange on Fuel. It has traded over $1.7B ([DefiLlama](https://defillama.com/dexs/o2-exchange)).
 
-I'm looking for a hands-on technical role, remote or in Portugal, and I'd rather not manage people. I like to design systems, prototype and benchmark the alternatives before the team builds one, speed up what is slow, and work on problems nobody has solved yet.
+I'm looking for a hands-on technical role, remote or in Portugal, and I'd rather not manage people. I like to design systems, prototype, research and benchmark the alternatives before the team builds one, speed up what is slow, and work on problems nobody has solved yet.
 
 ## 🔧 Skills
 
