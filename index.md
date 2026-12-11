@@ -23,7 +23,7 @@ I coordinated the work and reviewed nearly a thousand of my colleagues' PRs in [
 On big features I also wrote code: for [TxPool v2](https://github.com/FuelLabs/fuel-core/pull/2162) I wrote a fuzzer over random graphs of dependent transactions, and moved the dependency checks into the pool, rejecting diamond dependencies to keep it simple.
 
 As a developer, I:
-- Made the node faster: [parallel block sync](https://github.com/FuelLabs/fuel-core/pull/1916) takes 20 minutes for 2M blocks instead of 4 hours, with [faster database reads](https://github.com/FuelLabs/fuel-core/pull/1141) and a [faster contract state root](https://github.com/FuelLabs/fuel-vm/pull/484).
+- Made the node faster: [parallel block sync](https://github.com/FuelLabs/fuel-core/pull/1916) takes 20 minutes for 2M blocks instead of 4 hours; I also made [database reads](https://github.com/FuelLabs/fuel-core/pull/1141) and [the contract state root](https://github.com/FuelLabs/fuel-vm/pull/484) faster.
 - [Implemented forkless upgrades](https://github.com/FuelLabs/fuel-core/pull/1716) of the chain through an on-chain [`Upgrade` transaction](https://github.com/FuelLabs/fuel-vm/pull/707), with [compatibility tests](https://github.com/FuelLabs/fuel-core/pull/1895) between old and new node versions.
 - Designed the node's storage: [a separate database per data domain](https://github.com/FuelLabs/fuel-core/pull/1629) and [state rewind](https://github.com/FuelLabs/fuel-core/pull/1996) to re-execute past blocks.
 - Reworked block production and fees: [blocks filled by the used gas](https://github.com/FuelLabs/fuel-core/pull/1220), [account-based fee collection](https://github.com/FuelLabs/fuel-core/pull/1407) and [pre-confirmation subscriptions](https://github.com/FuelLabs/fuel-core/pull/3074).
@@ -35,28 +35,28 @@ As a developer, I:
 The work is related to evolving the ecosystem and WASM smart contract development. Except for that,
 I worked on several projects for portfolio companies related to ink! and substrate development.
 - Successfully ported two big projects from Solidity to ink! (30+ contracts) that increased the coverage of the audience.
-- Designed and implemented [OpenBrush](https://github.com/Supercolony-net/openbrush-contracts) as a first library(analog of OpenZeppelin) to ease out WASM smart contract development experience in the Polkadot community.
+- Designed and implemented [OpenBrush](https://github.com/Supercolony-net/openbrush-contracts) as a first library (analog of OpenZeppelin) to ease out WASM smart contract development experience in the Polkadot community.
 - Implemented functionality for upgradeable contracts on all execution layers.
 - Designed ([event](https://github.com/paritytech/ink/pull/1243) refactoring) and implemented ([storage](https://github.com/paritytech/ink/issues/1134), [dispatching](https://github.com/paritytech/ink/pull/1017)) major features in the ink! to improve the language syntax and simplify the development.
 - Designed the architecture of substrate-based blockchain with inner yield protocols.
-- Decreased the size of smart contracts(10-15%) to improve on-chain performance.
+- Decreased the size of smart contracts (10-15%) to improve on-chain performance.
 - Designed and implemented standards of [Fungible](https://github.com/w3f/PSPs/blob/master/PSPs/psp-22.md), [Non-Fungible](https://github.com/w3f/PSPs/blob/master/PSPs/psp-34.md), and [Multi tokens](https://github.com/w3f/PSPs/blob/master/PSPs/drafts/psp-35.md) to unify the interface for the WASM smart contract ecosystem.
 - Optimized (x25) the Graph indexer for PancakeSwap to process transactions with the speed of the binance smart chain.
-- Technical interviewer for a dozen of candidates. Not to say I enjoy this, but I can quickly understand if a candidate fits a technical role.
+- Technical interviewer for a dozen candidates. Not to say I enjoy this, but I can quickly understand if a candidate fits a technical role.
 
 **GO/C++/Rust Core Blockchain Developer** [ProximaX](https://www.proximax.io) _(April 2020 - April 2021)_
 
-The main idea of the project is decentralized storage(DFMS written on Golang) built on top of
-the blockchain(C++) with an execution layer for smart contracts(WASM Rust/TS Assemblyscript).
+The main idea of the project is decentralized storage (DFMS written on Golang) built on top of
+the blockchain (C++) with an execution layer for smart contracts (WASM Rust/TS Assemblyscript).
 - Designed (for the blockchain and DFMS) a new, more secure version of the storage with an improved flow for users and storage providers.
-- Implemented main plugins(analogs of Cosmos Modules but on C++) of new business logic on the blockchain.
-- Refactored the logic of the Merkle tree calculation and optimized(x2) the work of the unconfirmed cache.
+- Implemented main plugins (analogs of Cosmos Modules but on C++) of new business logic on the blockchain.
+- Refactored the logic of the Merkle tree calculation and optimized (x2) the work of the unconfirmed cache.
 - Refactored the [Golang SDK](https://github.com/proximax-storage/go-xpx-chain-sdk) to be compatible with a new blockchain version.
 - Fully reworked the execution level of the DFMS:
   - Implemented a new system of events to parallelize the execution and fix previous bugs related to conflicting executions.
   - Changed the storage's workflow to lock only data cells related to execution instead of the whole storage.
   - Added support for new host's functions and integrated them into the VM to increase the functionality.
-  - Designed and implemented the consensus of executors for non-deterministic operations(e.g. HTTP requests)
+  - Designed and implemented the consensus of executors for non-deterministic operations (e.g. HTTP requests)
 - Implemented simple [TS Assemblyscript](https://github.com/proximax-storage/ts-xpx-supercontract-sdk) to write smart contracts with TypeScript and compile them into WASM to run on executors.
 - Refactored IPFS Merkle DAG module of the file system to be compatible with blockchain structure.
 - Debugging and fixing bugs on the blockchain side related to
