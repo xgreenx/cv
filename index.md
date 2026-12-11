@@ -41,7 +41,7 @@ As a developer, I:
 
 WASM smart contracts and ink! itself on Polkadot, for Supercolony and its portfolio companies.
 - Designed and built [OpenBrush](https://github.com/Supercolony-net/openbrush-contracts), the first library of standard WASM contracts in the Polkadot community (an analog of OpenZeppelin).
-- Reworked ink!'s [storage](https://github.com/use-ink/ink/pull/1331) to simplify its syntax, [extracted the contract's push and pull from its dispatch](https://github.com/use-ink/ink/pull/1174) to shrink contracts, and designed [events shared across crates](https://github.com/use-ink/ink/issues/809#issuecomment-968036080), with [an example of their metadata](https://github.com/xgreenx/ink-metadata).
+- Reworked ink!'s [storage](https://github.com/use-ink/ink/pull/1331) to simplify its syntax, [extracted the contract's push and pull from its dispatch](https://github.com/use-ink/ink/pull/1174) to shrink contracts, and proposed how ink!'s metadata could [include events defined in other crates](https://github.com/use-ink/ink/issues/809#issuecomment-968036080), with [an example](https://github.com/xgreenx/ink-metadata).
 - Designed and implemented the [Fungible](https://github.com/w3f/PSPs/blob/master/PSPs/psp-22.md), [Non-Fungible](https://github.com/w3f/PSPs/blob/master/PSPs/psp-34.md) and [Multi token](https://github.com/w3f/PSPs/blob/master/PSPs/drafts/psp-35.md) standards for WASM smart contracts.
 - Ported two large projects (30+ contracts) from Solidity to ink!, and made the Graph indexer for PancakeSwap 25x faster, to keep up with BNB Smart Chain.
 
