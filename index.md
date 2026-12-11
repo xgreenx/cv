@@ -4,7 +4,7 @@ _Rust core team lead, blockchain. Rust/C++/Go developer, living in Portugal. A r
 
 [Email](mailto:xgreenx9999@gmail.com) / [LinkedIn](https://www.linkedin.com/in/aostesymskyi/) / [GitHub](https://github.com/xgreenx) / [Telegram](https://t.me/xgreenx99) / +380663944720
 
-Rust core team lead at [Fuel](https://fuel.network): my team builds `fuel-core`, the FuelVM and its specification, which run the Fuel mainnet, live since October 2024.
+Rust core team lead at [Fuel](https://fuel.network): I led its client team of up to 8 engineers, which builds `fuel-core`, the FuelVM and its specification; they run the Fuel mainnet, live since October 2024.
 In blockchain since 2018; at Fuel since 2022, leading its client team since 2023 and on call for its live networks.
 In 2025-2026, I built the backend of [o2](https://o2.app), the order-book exchange on Fuel, with over $1.7B traded ([DefiLlama](https://defillama.com/dexs/o2-exchange)).
 
@@ -25,7 +25,7 @@ As the team lead, I:
 - Shipped with the team the mainnet `fuel-core` with upgradability and good attack resilience, then upgrades with ZK opcodes, a faster FuelVM, and a reworked transaction pool and block production that emit pre-confirmations.
 - Proposed [refactoring the whole `fuel-core`](https://github.com/FuelLabs/fuel-core/pull/839); the team did it together over several days and got a clear project structure.
 - Was part of the monitoring and DevOps teams and on PagerDuty for the live networks: I fixed forks, high CPU use and missed transactions, and investigated user reports and odd behaviour of the transaction pool and the GraphQL API.
-- Coordinated the work and reviewed nearly a thousand of my colleagues' PRs in [fuel-core](https://github.com/FuelLabs/fuel-core/pulls?q=is%3Apr+reviewed-by%3Axgreenx+-author%3Axgreenx+-author%3Aapp%2Fdependabot+-author%3Aapp%2Fgithub-actions+-author%3Aapp%2Ffuel-service-user) and [fuel-vm](https://github.com/FuelLabs/fuel-vm/pulls?q=is%3Apr+reviewed-by%3Axgreenx+-author%3Axgreenx+-author%3Aapp%2Fdependabot+-author%3Aapp%2Fgithub-actions+-author%3Aapp%2Ffuel-service-user).
+- When the team was at its largest, 8 engineers, spent most of my time leading it: running its board and issues, 1:1s and retros, and code review, nearly a thousand of my colleagues' PRs in [fuel-core](https://github.com/FuelLabs/fuel-core/pulls?q=is%3Apr+reviewed-by%3Axgreenx+-author%3Axgreenx+-author%3Aapp%2Fdependabot+-author%3Aapp%2Fgithub-actions+-author%3Aapp%2Ffuel-service-user) and [fuel-vm](https://github.com/FuelLabs/fuel-vm/pulls?q=is%3Apr+reviewed-by%3Axgreenx+-author%3Axgreenx+-author%3Aapp%2Fdependabot+-author%3Aapp%2Fgithub-actions+-author%3Aapp%2Ffuel-service-user).
 
 As a developer, I:
 - Made the node faster: [parallel block sync](https://github.com/FuelLabs/fuel-core/pull/1916) takes 20 minutes for 2M blocks instead of 4 hours; I also made [database reads](https://github.com/FuelLabs/fuel-core/pull/1141) and [the contract state root](https://github.com/FuelLabs/fuel-vm/pull/484) faster.
