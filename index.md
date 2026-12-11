@@ -4,7 +4,7 @@ _Rust core team lead, blockchain. Rust/C++/Go developer, living in Portugal. A r
 
 [Email](mailto:xgreenx9999@gmail.com) / [LinkedIn](https://www.linkedin.com/in/aostesymskyi/) / [GitHub](https://github.com/xgreenx) / [Telegram](https://t.me/xgreenx99) / +380663944720
 
-Rust core team lead at [Fuel](https://fuel.network): my team builds `fuel-core`, the FuelVM and its specification, which run the Fuel mainnet.
+Rust core team lead at [Fuel](https://fuel.network): my team builds `fuel-core`, the FuelVM and its specification, which run the Fuel mainnet, live since October 2024.
 In blockchain since 2018; at Fuel since 2022, leading its client team since 2023 and on call for its live networks.
 In 2025-2026, I built the backend of [o2](https://o2.app), the order-book exchange on Fuel, with over $1.7B traded ([DefiLlama](https://defillama.com/dexs/o2-exchange)).
 
