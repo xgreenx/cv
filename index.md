@@ -1,12 +1,13 @@
 # Anatolii Osetsymskyi
 
-_Rust core team lead, blockchain. Rust/C++/Go developer from Ukraine, living in Portugal (Lisbon area)_  🇺🇦
+_Rust core engineer and team lead, blockchain. Rust/C++/Go developer from Ukraine, living in Portugal (Lisbon area)_  🇺🇦
 
 [Email](mailto:xgreenx9999@gmail.com) / [LinkedIn](https://www.linkedin.com/in/aostesymskyi/) / [GitHub](https://github.com/xgreenx) / [Telegram](https://t.me/xgreenx99) / +380663944720
 
 At [Fuel](https://fuel.network) I lead the Rust client team (5–8 engineers) that builds [`fuel-core`](https://github.com/FuelLabs/fuel-core), the [FuelVM](https://github.com/FuelLabs/fuel-vm) and its [specification](https://github.com/FuelLabs/fuel-specs). Fuel mainnet has run on them since October 2024 and carries about 6 million transactions a day ([ETHBEAT](https://ethbeat.org/layer2s/projects/fuel)). I designed its forkless upgrades (36 mainnet upgrades, no halt) and its RocksDB storage.
 In blockchain since 2018; at Fuel since 2022.
 In 2025–2026, I built the backend of [o2](https://o2.app), the order-book exchange on Fuel, with over $1.7B traded ([DefiLlama](https://defillama.com/dexs/o2-exchange)).
+I'm looking for a principal engineer role: designing, prototyping and benchmarking systems, making technical decisions, and being the person engineers come to with design questions, rather than managing people.
 
 ## 🔧 Skills
 
@@ -19,20 +20,11 @@ In 2025–2026, I built the backend of [o2](https://o2.app), the order-book exch
 
 I joined as a Rust Core Blockchain Developer and was promoted to Rust Core Team Lead of the client team after 9 months.
 
-As the team lead, I:
-- Led the team that shipped `fuel-core` for the mainnet launch, then the network upgrades that added ZK opcodes, a new transaction pool and a block producer that emits pre-confirmations.
-- Set the client team's roadmap and priorities with the CTO, and sometimes the CEO, and planned its headcount: my delivery estimates for each feature decided when we hired.
-- Run the team day to day (board and issues, 1:1s, retros).
-- Share PagerDuty on-call for the live networks with the monitoring and DevOps teams. Fixed forks, high CPU use and missed transactions, and debugged the transaction pool and GraphQL API from user reports.
-- Initiated the restructuring of `fuel-core`; the team moved it to the ports-and-adapters architecture Voxelot proposed ([RFC](https://github.com/FuelLabs/fuel-core/pull/663), [migration](https://github.com/FuelLabs/fuel-core/pull/839)).
-- Reworked or simplified 25 of my colleagues' PRs in review by opening a PR against the author's branch for them to finish, for example [the balances index](https://github.com/FuelLabs/fuel-core/pull/2465), [the coins-to-spend codec](https://github.com/FuelLabs/fuel-core/pull/2529) and [multi-get](https://github.com/FuelLabs/fuel-core/pull/2419). In all, I reviewed nearly 1,000 PRs in [fuel-core](https://github.com/FuelLabs/fuel-core/pulls?q=is%3Apr+reviewed-by%3Axgreenx+-author%3Axgreenx+-author%3Aapp%2Fdependabot+-author%3Aapp%2Fgithub-actions+-author%3Aapp%2Ffuel-service-user) and [fuel-vm](https://github.com/FuelLabs/fuel-vm/pulls?q=is%3Apr+reviewed-by%3Axgreenx+-author%3Axgreenx+-author%3Aapp%2Fdependabot+-author%3Aapp%2Fgithub-actions+-author%3Aapp%2Ffuel-service-user).
-- Interviewed every engineer who joined the team, and sat on the hiring panel for a manager working with the CTO.
-
 As a developer, I:
 - Designed and implemented forkless upgrades of the chain ([issue](https://github.com/FuelLabs/fuel-core/issues/1547), [spec](https://github.com/FuelLabs/fuel-specs/pull/567)), with an on-chain [`Upgrade` transaction](https://github.com/FuelLabs/fuel-vm/pull/707), a [node](https://github.com/FuelLabs/fuel-core/pull/1716) that runs the state transition as WASM, and [compatibility tests](https://github.com/FuelLabs/fuel-core/pull/1895) between old and new node versions. Mainnet has applied 36 upgrades this way (25 state-transition, 11 consensus-parameter) without a halt.
 - Built [o2](https://o2.app)'s backend, including the chain-event indexer, order-book state and balance simulation, the service that builds and submits its on-chain transactions and manages their coins, the RocksDB storage layer and the Rust client. About two-thirds of its current Rust code is still mine. It syncs chain events at ~1.2k blocks per second, and my latency work brought a co-located client's pre-confirmation to 10–20 ms after submitting its trade.
 - Changed `fuel-core` for o2. Its client now [reuses pooled connections instead of a TCP+TLS handshake per subscription](https://github.com/FuelLabs/fuel-core/pull/3313), so the submitted status arrives a few ms after submit instead of 70–100 ms.
-- Designed the scheduler for Fuel's parallel executor. The transaction pool tracks each pending transaction's contract reads and writes and gives the longest chain of writes to one contract its own worker. In simulation with 8 workers it reached 7.4–7.9× over sequential execution on Zipf-skewed, mixed and evenly spread o2 workloads, where `fuel-core`'s current scheduler reaches 1.6–2.6×. In a local benchmark on [a `fuel-core` branch](https://github.com/FuelLabs/fuel-core/commits/feat/lane-scheduler-primary-selection?author=xgreenx), the parallel executor with it ran o2's order flow on 8 workers at 1,673 orders per second with an 84 ms median to pre-confirmation (p99 2.2 s); sequential execution at the same load gave 569 orders per second, a 672 ms median and a 3.4 s p99.
+- Designed the scheduler for Fuel's parallel executor. The transaction pool tracks each pending transaction's contract reads and writes and gives the longest chain of writes to one contract its own worker. In simulation with 8 workers it reached 7.4–7.9× over sequential execution on Zipf-skewed, mixed and evenly spread o2 workloads, where `fuel-core`'s current scheduler reaches 1.6–2.6×. In a local benchmark on [a `fuel-core` branch](https://github.com/FuelLabs/fuel-core/commits/feat/lane-scheduler-primary-selection?author=xgreenx), the parallel executor with it ran o2's order flow on 8 workers at 1,673 orders per second with an 84 ms median to pre-confirmation (p99 2.2 s); sequential execution at the same load gave 569 orders per second, a 672 ms median and a 3.4 s p99. It was planned for mainnet, and stayed on the branch when company priorities moved me to other work.
 - Designed block compression for the DA layer, which shrinks mainnet blocks about 2.7×, and Dentosal [implemented it](https://github.com/FuelLabs/fuel-core/pull/1609). I wrote the [example](https://github.com/FuelLabs/fuel-vm/commit/54a3d65e1f9d7ec655dc1e51b3f82370eb807af2) behind its trait API and [split it into compression, decompression and registry](https://github.com/FuelLabs/fuel-core/pull/2257).
 - Built the first ZK prototype of Fuel's fault proving ([prover-poc](https://github.com/FuelLabs/prover-poc)): `fuel-core`'s own executor, [built as `no_std`](https://github.com/FuelLabs/fuel-core/pull/2040), executes a block from a running node inside the SP1 zkVM, which then proves it in about an hour on a CPU, or roughly half a minute on SP1's prover network.
 - Made sync 12× faster (2M blocks in 20 minutes instead of 4 hours) by [fetching the next block batches from peers while the current batch executes](https://github.com/FuelLabs/fuel-core/pull/1916).
@@ -40,6 +32,15 @@ As a developer, I:
 - Halved the nodes a [Sparse Merkle tree update](https://github.com/FuelLabs/fuel-vm/pull/784) reads, and made [writes skip the old value](https://github.com/FuelLabs/fuel-vm/pull/783) (30% fewer storage reads on testnet). Made [receipts' byte fields](https://github.com/FuelLabs/fuel-vm/pull/971) serialize 40× faster in postcard and bincode and decode 200× faster in the canonical encoding.
 - In [TxPool v2](https://github.com/FuelLabs/fuel-core/pull/2162), wrote the fuzzer that builds random graphs of dependent transactions, moved the collision and dependency checks from storage into the pool, and made the pool reject diamond dependencies.
 - Made the block producer [count the gas transactions actually use, not their limit, so more fit in a block](https://github.com/FuelLabs/fuel-core/pull/1220) and [pay block fees to a contract the producer sets instead of an address](https://github.com/FuelLabs/fuel-core/pull/1407), and added [pre-confirmation subscriptions](https://github.com/FuelLabs/fuel-core/pull/3074).
+
+As the team lead, I:
+- Led the team that shipped `fuel-core` for the mainnet launch, then the network upgrades that added ZK opcodes, a new transaction pool and a block producer that emits pre-confirmations.
+- Set the client team's roadmap and priorities with the CTO, and sometimes the CEO, and planned its headcount: my delivery estimates for each feature decided when we hired.
+- Run the team day to day (board and issues, 1:1s, retros). The engineers reported to me, and I decided their raises, then took them for approval to the CTO and the manager working with the CTO.
+- Share PagerDuty on-call for the live networks with the monitoring and DevOps teams. Fixed forks, high CPU use and missed transactions, and debugged the transaction pool and GraphQL API from user reports.
+- Initiated the restructuring of `fuel-core`; the team moved it to the ports-and-adapters architecture Voxelot proposed ([RFC](https://github.com/FuelLabs/fuel-core/pull/663), [migration](https://github.com/FuelLabs/fuel-core/pull/839)).
+- Reworked or simplified 25 of my colleagues' PRs in review by opening a PR against the author's branch for them to finish, for example [the balances index](https://github.com/FuelLabs/fuel-core/pull/2465), [the coins-to-spend codec](https://github.com/FuelLabs/fuel-core/pull/2529) and [multi-get](https://github.com/FuelLabs/fuel-core/pull/2419). In all, I reviewed nearly 1,000 PRs in [fuel-core](https://github.com/FuelLabs/fuel-core/pulls?q=is%3Apr+reviewed-by%3Axgreenx+-author%3Axgreenx+-author%3Aapp%2Fdependabot+-author%3Aapp%2Fgithub-actions+-author%3Aapp%2Ffuel-service-user) and [fuel-vm](https://github.com/FuelLabs/fuel-vm/pulls?q=is%3Apr+reviewed-by%3Axgreenx+-author%3Axgreenx+-author%3Aapp%2Fdependabot+-author%3Aapp%2Fgithub-actions+-author%3Aapp%2Ffuel-service-user).
+- Interviewed every engineer who joined the team, and sat on the hiring panel for a manager working with the CTO.
 
 **Rust Core Blockchain Developer** [Supercolony](https://supercolony.net) _(April 2021 – August 2022)_
 
