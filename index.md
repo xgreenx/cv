@@ -20,13 +20,12 @@ My team owns the [FuelVM specification](https://github.com/FuelLabs/fuel-specs),
 While I led the team, we delivered the mainnet `fuel-core` with upgradability and good attack resilience, then upgrades with ZK opcodes, a faster FuelVM, and a reworked transaction pool and block production that emit pre-confirmations.
 I coordinated the work and reviewed nearly a thousand of my colleagues' PRs in [fuel-core](https://github.com/FuelLabs/fuel-core/pulls?q=is%3Apr+reviewed-by%3Axgreenx+-author%3Axgreenx+-author%3Aapp%2Fdependabot+-author%3Aapp%2Fgithub-actions+-author%3Aapp%2Ffuel-service-user) and [fuel-vm](https://github.com/FuelLabs/fuel-vm/pulls?q=is%3Apr+reviewed-by%3Axgreenx+-author%3Axgreenx+-author%3Aapp%2Fdependabot+-author%3Aapp%2Fgithub-actions+-author%3Aapp%2Ffuel-service-user).
 
-On big features I also wrote code: for [TxPool v2](https://github.com/FuelLabs/fuel-core/pull/2162) I wrote a fuzzer over random graphs of dependent transactions, and moved the dependency checks into the pool, rejecting diamond dependencies to keep it simple.
-
 As a developer, I:
 - Made the node faster: [parallel block sync](https://github.com/FuelLabs/fuel-core/pull/1916) takes 20 minutes for 2M blocks instead of 4 hours; I also made [database reads](https://github.com/FuelLabs/fuel-core/pull/1141) and [the contract state root](https://github.com/FuelLabs/fuel-vm/pull/484) faster.
 - [Implemented forkless upgrades](https://github.com/FuelLabs/fuel-core/pull/1716) of the chain through an on-chain [`Upgrade` transaction](https://github.com/FuelLabs/fuel-vm/pull/707), with [compatibility tests](https://github.com/FuelLabs/fuel-core/pull/1895) between old and new node versions.
 - Designed the node's storage: [a separate database per data domain](https://github.com/FuelLabs/fuel-core/pull/1629) and [state rewind](https://github.com/FuelLabs/fuel-core/pull/1996) to re-execute past blocks.
 - Reworked block production and fees: [blocks filled by the used gas](https://github.com/FuelLabs/fuel-core/pull/1220), [account-based fee collection](https://github.com/FuelLabs/fuel-core/pull/1407) and [pre-confirmation subscriptions](https://github.com/FuelLabs/fuel-core/pull/3074).
+- Wrote the fuzzer and the in-pool dependency checks of [TxPool v2](https://github.com/FuelLabs/fuel-core/pull/2162).
 - In 2025-2026, built the backend of [o2](https://o2.app), the exchange with on-chain order books on Fuel, syncing chain events at ~1.2k blocks per second; for it, `fuel-core` got [one stream of new and old blocks](https://github.com/FuelLabs/fuel-core/pull/3166) and [read storage split from write storage](https://github.com/FuelLabs/fuel-core/pull/3164).
 - Proposed [refactoring the whole `fuel-core`](https://github.com/FuelLabs/fuel-core/pull/839); the team did it together over several days and got a clear project structure.
 
