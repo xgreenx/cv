@@ -4,7 +4,7 @@ _Rust core engineer, Ethereum L2: node client, VM, parallel execution. Rust/C++/
 
 [Email](mailto:xgreenx9999@gmail.com) / [LinkedIn](https://www.linkedin.com/in/aostesymskyi/) / [GitHub](https://github.com/xgreenx) / [Telegram](https://t.me/xgreenx99) / +380663944720
 
-At [Fuel](https://fuel.network), an Ethereum L2, I designed the forkless upgrades and the node's storage, and I led the Rust client team (5–8 engineers) behind [`fuel-core`](https://github.com/FuelLabs/fuel-core), the [FuelVM](https://github.com/FuelLabs/fuel-vm) and its [specification](https://github.com/FuelLabs/fuel-specs). Mainnet has run on our code since October 2024 and carries about 6 million transactions a day ([ETHBEAT](https://ethbeat.org/layer2s/projects/fuel)).
+At [Fuel](https://fuel.network), an Ethereum L2, I designed the forkless upgrades and the node's storage, and I led the Rust client team, 5–8 of Fuel's 50–60 engineers, behind [`fuel-core`](https://github.com/FuelLabs/fuel-core), the [FuelVM](https://github.com/FuelLabs/fuel-vm) and its [specification](https://github.com/FuelLabs/fuel-specs). Mainnet has run on our code since October 2024 and carries about 6 million transactions a day ([ETHBEAT](https://ethbeat.org/layer2s/projects/fuel)).
 
 I've been in blockchain since 2018. I joined Fuel in 2022, and I'm the [top committer](https://github.com/FuelLabs/fuel-core/graphs/contributors) in `fuel-core`.
 
@@ -25,7 +25,7 @@ I don't want to manage people. I like to come up with ideas, design, prototype a
 I started as a Rust Core Blockchain Developer and was promoted to Rust Core Team Lead of the client team after 9 months.
 
 As a developer, I:
-- Designed and built forkless upgrades for the chain ([issue](https://github.com/FuelLabs/fuel-core/issues/1547), [spec](https://github.com/FuelLabs/fuel-specs/pull/567)). The state transition runs as WASM, so an on-chain [`Upgrade` transaction](https://github.com/FuelLabs/fuel-vm/pull/707) moves every [node](https://github.com/FuelLabs/fuel-core/pull/1716) to the new version, and [compatibility tests](https://github.com/FuelLabs/fuel-core/pull/1895) check old and new nodes against each other. Mainnet has had 36 upgrades this way without a halt.
+- Designed and built forkless upgrades for the chain ([issue](https://github.com/FuelLabs/fuel-core/issues/1547), [spec](https://github.com/FuelLabs/fuel-specs/pull/567)). The state transition runs as WASM, so an on-chain [`Upgrade` transaction](https://github.com/FuelLabs/fuel-vm/pull/707) moves every [node](https://github.com/FuelLabs/fuel-core/pull/1716) to the new version, and [compatibility tests](https://github.com/FuelLabs/fuel-core/pull/1895) check old and new nodes against each other. Before that, each testnet from beta-1 to beta-5 was a new chain. Mainnet launched with them and has had 36 upgrades this way without a halt.
 - Built the backend of [o2](https://o2.app) almost alone, from the chain indexer and order-book simulation to the transaction submitter and Rust client. By the end of August 2026, 80% of its Rust code was mine.
 - Brought o2's pre-confirmation down to 10–20 ms for a co-located client, counted from sending the trade. Along the way I added [pre-confirmation subscriptions](https://github.com/FuelLabs/fuel-core/pull/3074) to `fuel-core` and moved its client to [pooled connections](https://github.com/FuelLabs/fuel-core/pull/3313).
 - Made sync 12× faster by fetching the next blocks while the current ones execute ([PR](https://github.com/FuelLabs/fuel-core/pull/1916)).
