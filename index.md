@@ -33,7 +33,7 @@ As a developer, I:
 - Designed the node's storage: [a separate database per data domain](https://github.com/FuelLabs/fuel-core/pull/1629) and [state rewind](https://github.com/FuelLabs/fuel-core/pull/1996) to re-execute past blocks.
 - Reworked block production and fees: [blocks filled by the used gas](https://github.com/FuelLabs/fuel-core/pull/1220), [account-based fee collection](https://github.com/FuelLabs/fuel-core/pull/1407) and [pre-confirmation subscriptions](https://github.com/FuelLabs/fuel-core/pull/3074).
 - Wrote the fuzzer and the in-pool dependency checks of [TxPool v2](https://github.com/FuelLabs/fuel-core/pull/2162).
-- In 2025-2026, built the backend of [o2](https://o2.app), the exchange with on-chain order books on Fuel, with over $1.7B traded ([DefiLlama](https://defillama.com/dexs/o2-exchange)); it syncs chain events at ~1.2k blocks per second, and for it `fuel-core` got [one stream of new and old blocks](https://github.com/FuelLabs/fuel-core/pull/3166) and [read storage split from write storage](https://github.com/FuelLabs/fuel-core/pull/3164).
+- In 2025-2026, built the backend of [o2](https://o2.app), the exchange with on-chain order books on Fuel; it syncs chain events at ~1.2k blocks per second, and for it `fuel-core` got [one stream of new and old blocks](https://github.com/FuelLabs/fuel-core/pull/3166) and [read storage split from write storage](https://github.com/FuelLabs/fuel-core/pull/3164).
 
 **Rust Core Blockchain Developer** [Supercolony](https://supercolony.net) _(April 2021 - August 2022)_
 
@@ -54,7 +54,7 @@ Decentralized storage (DFMS, in Go) on a blockchain (C++) with WASM smart contra
 
 Where I started in blockchain: customizing the NEM blockchain with new features, plugins and optimizations, and integrating it with IoT.
 - Built a performance-testing framework with metrics for the blockchain; with it, made common transactions 3x and custom transactions 1.5x faster.
-- Designed and built the first version of the DFMS, with its blockchain plugins and [Golang SDK](https://github.com/proximax-storage/go-xpx-chain-sdk).
+- Designed and built the first version of the DFMS, integrated with the blockchain through new plugins; refactored its [Golang SDK](https://github.com/proximax-storage/go-xpx-chain-sdk) to match.
 - Wrote a C++ SDK and examples for IoT devices to interact with the NEM and ProximaX blockchains.
 
 **Earlier** _(2015 - 2018)_
