@@ -24,6 +24,7 @@ As the team lead, I:
 - With the team, shipped `fuel-core` for the mainnet launch (October 2024) with forkless upgrades, then upgrades adding ZK opcodes, a faster FuelVM, and a new transaction pool and block producer that emit pre-confirmations.
 - Proposed migrating `fuel-core` to a ports-and-adapters architecture, with a first sketch of it; the team then worked it out together over several days, handing over as each person's day ended ([RFC](https://github.com/FuelLabs/fuel-core/pull/663), [migration](https://github.com/FuelLabs/fuel-core/pull/839)).
 - Was part of the monitoring and DevOps teams and on PagerDuty for the live networks: I fixed forks, high CPU use and missed transactions, and investigated user reports and odd behaviour of the transaction pool and the GraphQL API.
+- Interviewed every engineer who joined the team, and sat on the hiring panel for a manager working with the CTO.
 - Run the team day to day (board and issues, 1:1s, retros) and have reviewed nearly 1,000 of my colleagues' PRs in [fuel-core](https://github.com/FuelLabs/fuel-core/pulls?q=is%3Apr+reviewed-by%3Axgreenx+-author%3Axgreenx+-author%3Aapp%2Fdependabot+-author%3Aapp%2Fgithub-actions+-author%3Aapp%2Ffuel-service-user) and [fuel-vm](https://github.com/FuelLabs/fuel-vm/pulls?q=is%3Apr+reviewed-by%3Axgreenx+-author%3Axgreenx+-author%3Aapp%2Fdependabot+-author%3Aapp%2Fgithub-actions+-author%3Aapp%2Ffuel-service-user); in 25 of them I wrote the base of the change in the author's branch, for example [multi-get](https://github.com/FuelLabs/fuel-core/pull/2419), [the balances index](https://github.com/FuelLabs/fuel-core/pull/2465) and [the coins-to-spend codec](https://github.com/FuelLabs/fuel-core/pull/2529).
 
 As a developer, I:
@@ -40,7 +41,7 @@ As a developer, I:
 
 WASM smart contracts and ink! itself on Polkadot, for Supercolony and its portfolio companies.
 - Designed and built [OpenBrush](https://github.com/Supercolony-net/openbrush-contracts), the first library of standard WASM contracts in the Polkadot community (an analog of OpenZeppelin).
-- Reworked ink!'s [storage](https://github.com/use-ink/ink/pull/1331) to simplify its syntax, and [extracted the contract's push and pull from its dispatch](https://github.com/use-ink/ink/pull/1174) to shrink contracts.
+- Reworked ink!'s [storage](https://github.com/use-ink/ink/pull/1331) to simplify its syntax, [extracted the contract's push and pull from its dispatch](https://github.com/use-ink/ink/pull/1174) to shrink contracts, and designed [events shared across crates](https://github.com/use-ink/ink/issues/809#issuecomment-968036080), with [an example of their metadata](https://github.com/xgreenx/ink-metadata).
 - Designed and implemented the [Fungible](https://github.com/w3f/PSPs/blob/master/PSPs/psp-22.md), [Non-Fungible](https://github.com/w3f/PSPs/blob/master/PSPs/psp-34.md) and [Multi token](https://github.com/w3f/PSPs/blob/master/PSPs/drafts/psp-35.md) standards for WASM smart contracts.
 - Ported two large projects (30+ contracts) from Solidity to ink!, and made the Graph indexer for PancakeSwap 25x faster, to keep up with BNB Smart Chain.
 
