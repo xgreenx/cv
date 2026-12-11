@@ -8,7 +8,7 @@ At [Fuel](https://fuel.network), an Ethereum L2, I designed the node's storage a
 
 I'm the [top committer](https://github.com/FuelLabs/fuel-core/graphs/contributors) in `fuel-core` and have worked on blockchains since 2018.
 
-In 2025–2026 I built the backend of [o2](https://o2.app), the order-book exchange on Fuel. It has traded over $1.7B ([DefiLlama](https://defillama.com/dexs/o2-exchange)).
+In 2025–2026 I built the backend of [o2](https://o2.app), the order-book exchange on Fuel. It has traded over $1.7B ([DefiLlama](https://defillama.com/dexs/o2-exchange)), and its orders make up nearly all of Fuel's daily transactions.
 
 I'm looking for a hands-on technical role, remote or in Portugal, and I'd rather not manage people. I like to design systems, prototype, research and benchmark the alternatives before the team builds one, speed up what is slow, and work on problems nobody has solved yet.
 
