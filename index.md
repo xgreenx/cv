@@ -6,7 +6,7 @@ _Rust core engineer, Ethereum L2: node client, VM, parallel execution. Rust/C++/
 
 At [Fuel](https://fuel.network), an Ethereum L2, I designed the forkless upgrades and the node's storage, and I led the Rust client team (5–8 engineers) behind [`fuel-core`](https://github.com/FuelLabs/fuel-core), the [FuelVM](https://github.com/FuelLabs/fuel-vm) and its [specification](https://github.com/FuelLabs/fuel-specs). Mainnet has run on our code since October 2024 and carries about 6 million transactions a day ([ETHBEAT](https://ethbeat.org/layer2s/projects/fuel)).
 
-I've been in blockchain since 2018 and at Fuel since 2022, and I'm the [top committer](https://github.com/FuelLabs/fuel-core/graphs/contributors) in `fuel-core`.
+I've been in blockchain since 2018. I joined Fuel in 2022, and I'm the [top committer](https://github.com/FuelLabs/fuel-core/graphs/contributors) in `fuel-core`.
 
 In 2025–2026 I built the backend of [o2](https://o2.app), the order-book exchange on Fuel. It has traded over $1.7B ([DefiLlama](https://defillama.com/dexs/o2-exchange)).
 
