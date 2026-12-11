@@ -24,7 +24,7 @@ As the team lead, I:
 - Led the team that owns the [FuelVM specification](https://github.com/FuelLabs/fuel-specs), the [FuelVM](https://github.com/FuelLabs/fuel-vm) and [fuel-core](https://github.com/FuelLabs/fuel-core), the node of the Fuel chain.
 - Shipped with the team the mainnet `fuel-core` with upgradability and good attack resilience, then upgrades with ZK opcodes, a faster FuelVM, and a reworked transaction pool and block production that emit pre-confirmations.
 - Proposed [refactoring the whole `fuel-core`](https://github.com/FuelLabs/fuel-core/pull/839); the team did it together over several days and got a clear project structure.
-- Was part of the monitoring and DevOps teams and on PagerDuty for incidents: I debugged, investigated and fixed issues on the running mainnet and testnet.
+- Was part of the monitoring and DevOps teams and on PagerDuty for the live networks: I fixed forks, high CPU use and missed transactions, and investigated user reports and odd behaviour of the transaction pool and the GraphQL API.
 - Coordinated the work and reviewed nearly a thousand of my colleagues' PRs in [fuel-core](https://github.com/FuelLabs/fuel-core/pulls?q=is%3Apr+reviewed-by%3Axgreenx+-author%3Axgreenx+-author%3Aapp%2Fdependabot+-author%3Aapp%2Fgithub-actions+-author%3Aapp%2Ffuel-service-user) and [fuel-vm](https://github.com/FuelLabs/fuel-vm/pulls?q=is%3Apr+reviewed-by%3Axgreenx+-author%3Axgreenx+-author%3Aapp%2Fdependabot+-author%3Aapp%2Fgithub-actions+-author%3Aapp%2Ffuel-service-user).
 
 As a developer, I:
