@@ -4,7 +4,7 @@ _Rust core team lead, blockchain. Rust/C++/Go developer from Ukraine, living in 
 
 [Email](mailto:xgreenx9999@gmail.com) / [LinkedIn](https://www.linkedin.com/in/aostesymskyi/) / [GitHub](https://github.com/xgreenx) / [Telegram](https://t.me/xgreenx99) / +380663944720
 
-At [Fuel](https://fuel.network) I lead the Rust client team (5–8 engineers) that builds [`fuel-core`](https://github.com/FuelLabs/fuel-core), the [FuelVM](https://github.com/FuelLabs/fuel-vm) and its [specification](https://github.com/FuelLabs/fuel-specs); Fuel mainnet has run on them since October 2024. I designed its forkless upgrades, which have carried 36 mainnet upgrades with no halt, and its RocksDB storage.
+At [Fuel](https://fuel.network) I lead the Rust client team (5–8 engineers) that builds [`fuel-core`](https://github.com/FuelLabs/fuel-core), the [FuelVM](https://github.com/FuelLabs/fuel-vm) and its [specification](https://github.com/FuelLabs/fuel-specs); Fuel mainnet has run on them since October 2024 and carries about 6 million transactions a day ([ETHBEAT](https://ethbeat.org/layer2s/projects/fuel)). I designed its forkless upgrades, which have carried 36 mainnet upgrades with no halt, and its RocksDB storage.
 In blockchain since 2018; at Fuel since 2022.
 In 2025–2026, I wrote about two-thirds of the Rust backend of [o2](https://o2.app), the order-book exchange on Fuel, with over $1.7B traded ([DefiLlama](https://defillama.com/dexs/o2-exchange)).
 
