@@ -60,28 +60,13 @@ As the team lead, I:
 
 WASM smart contracts and ink! itself on Polkadot, for Supercolony and its portfolio companies.
 - Built [OpenBrush](https://github.com/Supercolony-net/openbrush-contracts), the first library of standard WASM contracts in the Polkadot community (OpenZeppelin for ink!). ArtZero, RMRK, Phala, Starlay Finance and Astar built contracts on it, and its crates have over 20,000 downloads on [crates.io](https://crates.io/crates/openbrush).
-- Landed [23 PRs](https://github.com/use-ink/ink/pulls?q=is%3Apr+is%3Amerged+author%3Axgreenx) in ink! itself (2021–2023). Among them I simplified its [storage syntax](https://github.com/use-ink/ink/pull/1331) and made contracts smaller by splitting [push and pull](https://github.com/use-ink/ink/pull/1174) out of the dispatch.
-- Proposed how ink!'s metadata could include [events from other crates](https://github.com/use-ink/ink/issues/809#issuecomment-968036080), with an [example](https://github.com/xgreenx/ink-metadata).
-- Co-wrote the [Fungible](https://github.com/w3f/PSPs/blob/master/PSPs/psp-22.md), [Non-Fungible](https://github.com/w3f/PSPs/blob/master/PSPs/psp-34.md) and [Multi token](https://github.com/w3f/PSPs/blob/master/PSPs/psp-37.md) standards for WASM smart contracts.
-- Sped up PancakeSwap's indexer on The Graph 25× so it kept up with BNB Smart Chain.
+- Landed [23 PRs](https://github.com/use-ink/ink/pulls?q=is%3Apr+is%3Amerged+author%3Axgreenx) in ink! itself (2021–2023), among them a simpler [storage syntax](https://github.com/use-ink/ink/pull/1331) and smaller contracts from splitting [push and pull](https://github.com/use-ink/ink/pull/1174) out of the dispatch.
 
-**Go/C++/Rust Core Blockchain Developer** [ProximaX](https://www.proximax.io) _(April 2020 – April 2021)_
+**Go/C++/Rust Core Blockchain Developer** [ProximaX](https://www.proximax.io) _(April 2020 – April 2021)_: made execution parallel in DFMS, a decentralized storage on a blockchain, and wrote its storage protocol, C++ chain plugins and an [AssemblyScript SDK](https://github.com/proximax-storage/ts-xpx-supercontract-sdk) for smart contracts.
 
-Decentralized storage (DFMS, in Go) on a blockchain (C++) with WASM smart contracts (Rust, AssemblyScript).
-- Made DFMS execution parallel. A new event system locked only the data each execution touched, and executors reached consensus on non-deterministic calls like HTTP requests.
-- Wrote the storage protocol between users and storage providers, plus the C++ blockchain plugins for it (like Cosmos modules).
-- Built an [AssemblyScript SDK](https://github.com/proximax-storage/ts-xpx-supercontract-sdk) so smart contracts could be written in TypeScript.
+**C++/Go Blockchain Developer** [482.solutions](https://482.solutions) _(August 2018 – April 2020)_: customized the NEM blockchain through plugins, made common transactions 3× faster, and wrote the first version of DFMS and its [Golang SDK](https://github.com/proximax-storage/go-xpx-chain-sdk).
 
-**C++/Go Blockchain Developer** [482.solutions](https://482.solutions) _(August 2018 – April 2020)_
-
-Customized the NEM blockchain through plugins.
-- Built a performance-testing framework for the blockchain and used it to make common transactions 3× faster.
-- Wrote the first version of DFMS, with new chain plugins that connect it to the blockchain, and updated the [Golang SDK](https://github.com/proximax-storage/go-xpx-chain-sdk) to match.
-
-**Earlier** _(2015 – 2018)_
-- **Junior Haxe/C++ Developer**, [The Product Engine](https://www.productengine.com) _(2016 – 2018)_: a new UI for DVRs. Halved the app's memory use by removing leaks in image loading and caching.
-- **Junior C++/Qt Developer**, [ODISW](http://sprut-ow.net) _(2016)_: city lighting management for several cities in Ukraine, with a new remote terminal for its electric control system.
-- **Junior Swift/Objective-C Developer**, freelance _(2015 – 2016)_: an iOS app managing surveillance cameras via FFmpeg.
+**Earlier** _(2015 – 2018)_: Junior Haxe/C++ Developer at [The Product Engine](https://www.productengine.com) (2016 – 2018), Junior C++/Qt Developer at [ODISW](http://sprut-ow.net) (2016) and Junior Swift/Objective-C Developer, freelance (2015 – 2016).
 
 ## 📖 Education
 **Master's in Applied Mathematics**, [Odesa I. I. Mechnikov National University](http://onu.edu.ua/en/) _(2018 – 2020)_
@@ -90,17 +75,11 @@ Customized the NEM blockchain through plugins.
 
 ## 🏆 Accomplishments
 
-**Desktop Sharing Application** _(2019)_ <br>
-Developed an analog of TeamViewer for local usage called [Desktop Sharing](https://github.com/xgreenx/desktop-sharing)
-via go-libp2p, cgo and FFmpeg.
+**Desktop Sharing Application** _(2019)_: [Desktop Sharing](https://github.com/xgreenx/desktop-sharing), a TeamViewer for local networks on go-libp2p, cgo and FFmpeg.
 
 **24th place, ACM ICPC SEERC 2017** (team [ONU_Luckomotive](https://icpc.global/regionals/finder/SEERC-2017/standings))
 
-**Solved many programming olympiad problems** _(2016–2017)_ <br>
-To improve my skill in olympiad programming solved many problems on different online platforms for training:
-- [Timus](http://acm.timus.ru/author.aspx?id=189179)
-- [Codeforces](http://codeforces.com/profile/xgreenx9999)
-- [E-olymp](https://www.e-olymp.com/ru/users/XGreenX99)
+**Solved many programming olympiad problems** _(2016–2017)_ on [Timus](http://acm.timus.ru/author.aspx?id=189179), [Codeforces](http://codeforces.com/profile/xgreenx9999) and [E-olymp](https://www.e-olymp.com/ru/users/XGreenX99).
 
 ## 👤 About
 I have an inquisitive mind and enjoy solving different problems. I like to come up with a solution to the problem,
