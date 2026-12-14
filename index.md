@@ -1,161 +1,85 @@
 # Anatolii Osetsymskyi
 
-_Rust/C++/GO Software and Blockchain Developer, Live in Amsterdam, Netherlands. A resident of Ukraine_  🇺🇦
+_Rust core engineer, Ethereum L2: node client, VM, parallel execution. Rust/C++/Go developer from Ukraine, living in Portugal (Lisbon area)_  🇺🇦
 
 [Email](mailto:xgreenx9999@gmail.com) / [LinkedIn](https://www.linkedin.com/in/aostesymskyi/) / [GitHub](https://github.com/xgreenx) / [Telegram](https://t.me/xgreenx99) / +380663944720
 
-## 🔧 Development preferences
+At [Fuel](https://fuel.network), an Ethereum L2, I led the Rust client team (5 engineers, 8 at peak, out of Fuel's 50–60 engineers) that builds [`fuel-core`](https://github.com/FuelLabs/fuel-core), the [FuelVM](https://github.com/FuelLabs/fuel-vm) and its [specification](https://github.com/FuelLabs/fuel-specs). I designed the node's storage and the forkless upgrade system that has taken mainnet through 36 upgrades without a halt. Mainnet has run on our code since October 2024 and carries about 6 million transactions a day ([ETHBEAT](https://ethbeat.org/layer2s/projects/fuel)). Its bridge peaked at $318M in December 2024 ([DefiLlama](https://defillama.com/protocol/fuel-bridge)). I agreed breaking upgrades with RPC providers and partner teams.
 
-- Main languages:
-  - Rust - is the language that I prefer the most. I enjoy its features, proc macros, trait system, async syntax, and memory management.
-  - C/C++ - my first language from the university. I like its low-level stuff.
-  - Golang - is the language that I prefer to write asynchronous code cause goroutines are a fantastic feature.
-- Secondary languages:
-  - Javascript/Nodejs - every project that I worked on somehow required the usage of JS.
-  - Swift/Objective-C - I like to develop some applications on my smartphone in my free time.
-  - C#/Java - studied in the university and after interacting with it on different works.
-  - Haxe - is an unusual language, but I used it for around two years together with C++.
-  - Python - in the university, I played with machine learning, and I have basic knowledge of that language.
-- OS:
-  - Mac OS - last five years, I've been using that system as the main.
-  - Linux - was the primary system for development before Mac OS. I worked with Ubuntu image and tried Debian and other distributive in most cases. Often used in dockers.
-  - Windows - I used that system for development at the beginning of my career. But honestly, it doesn't fit for development=)
-  
+I'm the [top committer](https://github.com/FuelLabs/fuel-core/graphs/contributors) in `fuel-core` and have worked on blockchains since 2018.
+
+In 2025–2026 I built the backend of [o2](https://o2.app), the order-book exchange on Fuel. Outside traders have done over $1.7B in volume on it, not counting our market maker ([DefiLlama](https://defillama.com/dexs/o2-exchange)). Its orders make up nearly all of Fuel's daily transactions, and our market maker sends about a third of them.
+
+I'm looking for a role where I write the code, remote or in Portugal, and I'd rather not manage people. I like to prototype and benchmark the options before the team picks one, and to make slow code fast.
+
+## 🔧 Skills
+
+- **Rust** is my main language. I write node clients, virtual machines, exchange backends and proc macros (ink!) in it.
+- I've used **C/C++** and **Go** in production, and **TypeScript/JavaScript** on most projects.
+
 ## 💼 Work experience
 
-**Rust Core Team Lead** [Fuel](https://fuel.network) _(August 2022 - Present)_
+**Own project** _(September 2026 – now)_: co-founded [handles.link](https://handles.link), which sends crypto to an X, Google or GitHub handle. I designed the first protocol, reviewed the contracts and indexer and set up the AWS infrastructure. It launched in December 2026, and now I only make the final technical calls.
 
-I started as a Rust Core Blockchain Developer and was promoted to Team Lead of the Client team after 9 months.
-The Fuel is a modular execution layer for the blockchain ecosystem. It is designed to be fast, secure, and scalable.
-It has its own virtual FuelVM, which interprets the Sway bytecode.
-I and my team are responsible for:
-- Maintaining and actualization of the [specification](https://github.com/FuelLabs/fuel-specs) for the FuelVM.
-- Developing and maintaining the [FuelVM](https://github.com/FuelLabs/fuel-vm).
-- Improving and evolving the [Fuel-core](https://github.com/FuelLabs/fuel-core) - the node of the Fuel chain.
+**Rust Core Team Lead** [Fuel](https://fuel.network) _(August 2022 – August 2026)_
 
-While I was a team lead, we delivered a mainnet version of the `fuel-core`
-with upgradability and a good attack resilience level. Performed several major upgrades of the network
-including releasing of ZK opcodes, optimizing performance of the FuelVM, reworking transaction pool
-and production to emit pre-confirmations, switching from Ethereum DA to Eigen DA, and achieving ultra throughput(TPS).
-However, it was not due to my leadership skills; the team was simply good and was able to manage (almost) on its own.
-I was coordinating and reviewing changes.
+I started as a Rust Core Blockchain Developer and was promoted to Rust Core Team Lead of the client team after 9 months.
 
-Outside the team lead work as a developer, I accomplished: 
-- Refactored the codebase and structure of the project to simplify future work: [1694](https://github.com/FuelLabs/fuel-core/pull/1694), [703](https://github.com/FuelLabs/fuel-vm/pull/703), [364](https://github.com/FuelLabs/fuel-vm/pull/364), [872](https://github.com/FuelLabs/fuel-core/pull/872), [863](https://github.com/FuelLabs/fuel-core/pull/863), [875](https://github.com/FuelLabs/fuel-core/pull/875), [716](https://github.com/FuelLabs/fuel-core/pull/716), [583](https://github.com/FuelLabs/fuel-core/pull/583)
-    - At some point, my proposal to do refactoring of the whole `fuel-core` was accepted, and we started collaborative work on [it](https://github.com/FuelLabs/fuel-core/pull/839). For several days in a row, all team members were contributing to the refactoring, and at the end, we got a good and clear structure of the project with a clear relationship.
-- Optimized `fuel-core` and `fuel-vm` to achieve a high throughput. Some examples of performance related changes: [1207](https://github.com/FuelLabs/fuel-core/pull/1207), [1141](https://github.com/FuelLabs/fuel-core/pull/1141), todo!().
-- [Implemented forkless upgrade](https://github.com/FuelLabs/fuel-core/pull/1716) of the Fuel chain, allowing to patch any issues in the state transition function for all nodes in the network. Also added support for [upgrading consensus parameters](https://github.com/FuelLabs/fuel-core/pull/1826).
-- Overall there is a lot of things which I touched in the codebase, so you can check yourself [fuel-vm](https://github.com/FuelLabs/fuel-vm/pulls?q=is%3Apr+is%3Aclosed+author%3Axgreenx) or [fuel-core](https://github.com/FuelLabs/fuel-core/pulls?page=1&q=is%3Apr+is%3Aclosed+author%3Axgreenx).
+As a developer, I:
+- Designed and built Fuel's forkless upgrades ([issue](https://github.com/FuelLabs/fuel-core/issues/1547), [spec](https://github.com/FuelLabs/fuel-specs/pull/567)). Before them, each testnet from beta-1 to beta-5 was a new chain. Mainnet launched with them. Since then 25 upgrades have changed the state transition and 11 the consensus parameters. The state transition runs as WASM, so one on-chain [`Upgrade` transaction](https://github.com/FuelLabs/fuel-vm/pull/707) moves every [node](https://github.com/FuelLabs/fuel-core/pull/1716) to the new version. A node runs its native executor while its version matches the chain's, and the 3× slower WASM one when it does not. [Compatibility tests](https://github.com/FuelLabs/fuel-core/pull/1895) run old and new nodes against each other.
+- With the compiler team, raised o2's throughput on Fuel from 50 to 400–500 orders a second by August 2026, enough for o2 to grow from 4 markets to 10 or 11. I designed a hash over the storage slots each transaction touches to replace the per-contract Merkle trees in the state transition, later adopted in [PR](https://github.com/FuelLabs/fuel-core/pull/3099). It made storage writes cheap enough to reprice. The [gas-cost upgrade](https://github.com/FuelLabs/chain-configuration/pull/65) I then shipped cut an o2 order's gas on mainnet from 962k to 491k, about half (November 2025). The rest of the gain came from the faster VM and the compiler's optimizations.
+- Designed the node's RocksDB storage, with [typed tables](https://github.com/FuelLabs/fuel-core/pull/1576) over the key-value store and [separate databases](https://github.com/FuelLabs/fuel-core/pull/1629) for on-chain, off-chain and relayer data. Added [state rewind](https://github.com/FuelLabs/fuel-core/pull/1996) for re-executing old blocks, and later it let us fork mainnet. A RocksDB row cache I added made object loads 2× faster, and an `OptimizedContract` wrapper cut contract deserialization from 53% to 10% of the profile ([PR](https://github.com/FuelLabs/fuel-core/pull/1141)).
+- Cut the sync of 2 million blocks from 4 hours to 20 minutes by fetching the next blocks while the current ones execute ([PR](https://github.com/FuelLabs/fuel-core/pull/1916)).
+- Proposed the block compression that lets Fuel post about 3× fewer bytes to EigenDA than gzip alone and wrote its design doc, later adopted in [PR](https://github.com/FuelLabs/fuel-core/pull/1609). I then drafted its [trait API](https://github.com/FuelLabs/fuel-vm/commit/54a3d65e1f9d7ec655dc1e51b3f82370eb807af2) and [split](https://github.com/FuelLabs/fuel-core/pull/2257) it into compression, decompression and registry.
+- Co-designed the executor side of the Ethereum bridge, which applies the messages the relayer syncs from Ethereum blocks, and built retryable messages in the [VM](https://github.com/FuelLabs/fuel-vm/pull/373) and the [node](https://github.com/FuelLabs/fuel-core/pull/1067).
+- Built [o2](https://o2.app)'s backend and its Rust client almost alone. At my last commit, `git blame` gave me 80% of its Rust code. The backend indexes the chain, simulates the order book, submits transactions, streams events in real time and handles rollbacks.
+- Wrote o2's market-making bot. It kept the spread between 0.15 and 5 bps and sent 20–30 transactions a second on average, 100–150 at peak.
+- Made the VM's execution about 30% faster in total across workloads, in two or three rounds. I replaced the interpreter's one big `match` over opcodes with a trait per opcode, so the compiler optimizes each opcode on its own. A mainnet swap went from 966 µs to 821 µs ([PR, my commits](https://github.com/FuelLabs/fuel-vm/pull/904)). I also prototyped [micro-optimizations](https://github.com/FuelLabs/fuel-vm/pull/986/commits/1da2f7f3c778c4b501888e8b56e5b33e370374f4), later adopted in [a change](https://github.com/FuelLabs/fuel-vm/pull/986) that landed as [990](https://github.com/FuelLabs/fuel-vm/pull/990), [994](https://github.com/FuelLabs/fuel-vm/pull/994) and [995](https://github.com/FuelLabs/fuel-vm/pull/995) and made o2's transactions 10% faster and compute-heavy ones 22%.
+- Added [pre-confirmation subscriptions](https://github.com/FuelLabs/fuel-core/pull/3074) to `fuel-core`. Fuel makes a block once a second, but its block producer sends each transaction's result over p2p as soon as it executes the transaction. An o2 trade gets its pre-confirmation in 16 ms at p50 and 90 ms at p99, round trip from the client through the o2 server and a sentry node to the block producer.
+- Moved `fuel-core`'s client to [pooled connections](https://github.com/FuelLabs/fuel-core/pull/3313), so a subscription no longer opens with a TCP+TLS handshake. On mainnet a transaction's Submitted status came in a few milliseconds instead of 70–100 ms.
+- Wrote a [fuzzer](https://github.com/FuelLabs/fuel-core/pull/2162/commits/8a746bf26f7ad5cdbbd71eaf90aa5bc758a1e6af) for TxPool v2 that builds random graphs of dependent transactions. It let us refactor the pool and fix many errors in how it computed the state of its dependency tree. I moved its [collision checks](https://github.com/FuelLabs/fuel-core/pull/2162/commits/47ebb4cbd5975e01f84a58af733aacdf38215d71) from storage into the pool.
+- Designed Fuel's fault proving, with its challenge games, each party's role and what the ZK proofs cover. Block compression needed a separate game, which I co-designed. I made `fuel-core`'s executor [`no_std`](https://github.com/FuelLabs/fuel-core/pull/2040) and built the first ZK prototype, [prover-poc](https://github.com/FuelLabs/prover-poc), which runs that executor inside SP1 on a block from a running node. In February 2025 testnet was 1–2 months from running on fault proofs, and then the company shifted its focus.
+- Designed rw-lanes, a scheduler that puts the longest chain of writes to one contract on a worker of its own. On a local node with o2's contracts, 8 workers and an 8× block gas limit, it committed 1,670 orders a second against 840 for Fuel's existing scheduler on the same 4,000-order burst ([flag](https://github.com/FuelLabs/fuel-core/commit/8c27685ee77b2848d3f800cd229515a68095cbeb), [branch](https://github.com/FuelLabs/fuel-core/commits/feature/handle-multi-contract-txs?author=xgreenx)).
+- Wrote a simulator of ten scheduling strategies, Block-STM and Calvin among them, that counts the cost of splitting and merging state. In it rw-lanes was fastest on five of six workloads. On o2 traffic spread evenly across books it ran 5.75× faster than best-case sequential execution, against 1.9× for the existing scheduler.
+- Wrote the [first prototype](https://github.com/FuelLabs/fuel-core/commit/7615f6f6fbb80665b93f44c770fca7d47f9fadf7) of Fuel's parallel block executor in December 2024. The version in `fuel-core`'s master grew from my [skeleton branch](https://github.com/FuelLabs/fuel-core/compare/master...feature/paralel-executor-test). Neither it nor rw-lanes had reached mainnet when I left.
+- Proposed a study comparing the FuelVM with PolkaVM on Sway compiled to RISC-V. It showed the big win was two changes I had put forward, [cold and hot storage charges](https://github.com/FuelLabs/fuel-vm/issues/983) and [storage slots that hold more than 32 bytes](https://github.com/FuelLabs/fuel-specs/issues/517). We built both into the VM and the node. The compiler and o2's contracts had not moved to them when I left.
 
-**Rust Core Blockchain Developer** [Supercolony](https://supercolony.net) _(April 2021 - August 2022)_
+As the team lead, I:
+- Led the client team through the mainnet launch in October 2024 and every upgrade after it, including ZK opcodes, the new transaction pool and pre-confirmations.
+- Designed new opcodes and transactions such as [`Upload`](https://github.com/FuelLabs/fuel-specs/pull/570). My team built them into the VM and `fuel-core`, and the SDK and compiler teams built them into theirs.
+- Set the GraphQL API's limits on how heavy the SDKs' and the explorer's queries can be. I made the API [reject recursive queries](https://github.com/FuelLabs/fuel-core/pull/2330) and priced each endpoint by how long the node takes to serve it.
+- Planned the client team's roadmap and headcount with the CTO, and sometimes the CEO, usually from my estimates of how long each feature would take. I set my engineers' raises for the CTO to approve.
+- Started most new features with a design on a call, often an Excalidraw sketch, for the engineers to investigate. For bigger ones I wrote a prototype branch in `fuel-vm` or `fuel-core` to be turned into PRs one change at a time, as with the VM [memory rework](https://github.com/FuelLabs/fuel-vm/pull/697/commits) and the fault-proving system's [global state roots](https://github.com/FuelLabs/fuel-core/pull/2553#issuecomment-2595104323).
+- Sent PRs to other teams' repos, such as the [Rust SDK](https://github.com/FuelLabs/fuels-rs/commits?author=xgreenx), [Sway](https://github.com/FuelLabs/sway/commits?author=xgreenx) and [data systems](https://github.com/FuelLabs/data-systems/commits?author=xgreenx), to move them to new `fuel-core` versions. For the TypeScript SDK I added [WASM bindings](https://github.com/FuelLabs/fuel-vm/pull/499) for `fuel-vm`'s `fuel-asm` and `fuel-types` crates, published to npm, so it uses the VM's opcode and type definitions instead of a copy.
+- Shared PagerDuty on-call for the live networks with the monitoring and DevOps teams. On call I fixed forks, high CPU use and missed transactions, and dug into user reports about the transaction pool and GraphQL API.
+- Started the `fuel-core` restructuring. I proposed it at a daily sync, a colleague suggested ports and adapters ([RFC](https://github.com/FuelLabs/fuel-core/pull/663)), and we did the [migration](https://github.com/FuelLabs/fuel-core/pull/839) together on a shared screen, with someone taking over whenever another went to sleep.
+- Interviewed every engineer who joined the team, and sat on the panel for a manager working with the CTO.
+- Reviewed nearly 1,000 PRs in [fuel-core](https://github.com/FuelLabs/fuel-core/pulls?q=is%3Apr+reviewed-by%3Axgreenx+-author%3Axgreenx+-author%3Aapp%2Fdependabot+-author%3Aapp%2Fgithub-actions+-author%3Aapp%2Ffuel-service-user) and [fuel-vm](https://github.com/FuelLabs/fuel-vm/pulls?q=is%3Apr+reviewed-by%3Axgreenx+-author%3Axgreenx+-author%3Aapp%2Fdependabot+-author%3Aapp%2Fgithub-actions+-author%3Aapp%2Ffuel-service-user). Some I reworked myself as a PR to the author's branch, such as the [balances index](https://github.com/FuelLabs/fuel-core/pull/2465), [coins-to-spend codec](https://github.com/FuelLabs/fuel-core/pull/2529) and [multi-get](https://github.com/FuelLabs/fuel-core/pull/2419).
 
-The work is related to evolving the ecosystem and WASM smart contract development. Except for that,
-I worked on several projects for portfolio companies related to ink! and substrate development.
-- Successfully ported two big projects from Solidity to ink!(30+ contracts) that increased the coverage of the audience.
-- Designed and implemented [OpenBrush](https://github.com/Supercolony-net/openbrush-contracts) as a first library(analog of OpenZeppelin) to ease out WASM smart contract development experience in the dotsama community.
-- Implemented functionality for upgradeable contracts on all execution layers.
-- Designed(traits - soon link to the issue, [event](https://github.com/paritytech/ink/pull/1243) refactoring) and implemented([storage](https://github.com/paritytech/ink/issues/1134), [dispatching](https://github.com/paritytech/ink/pull/1017)) major features in the ink! to improve the language syntax and simplify the development.
-- Designed the architecture of substrate-based blockchain with inner yield protocols.
-- Decreased the size of smart contracts(10-15%) to improve on-chain performance.
-- Designed and implemented standards of [Fungible](https://github.com/w3f/PSPs/blob/master/PSPs/psp-22.md), [Non-Fungible](https://github.com/w3f/PSPs/blob/master/PSPs/psp-34.md), and [Multi tokens](https://github.com/w3f/PSPs/blob/master/PSPs/drafts/psp-35.md) to unify the interface for the WASM smart contract ecosystem.
-- Optimized(x25) the Graph indexer for PancakeSwap to process transactions with the speed of the binance smart chain.
-- Technical interviewer for a dozen of candidates. Not to say I enjoy this, but I can quickly understand if a candidate fits a technical role.
+**Rust Core Blockchain Developer** [Supercolony](https://supercolony.net) _(April 2021 – August 2022)_
 
-**GO/C++/Rust Core Blockchain Developer** [ProximaX](https://www.proximax.io) _(April 2020 - April 2021)_
+WASM smart contracts and ink! itself on Polkadot, for Supercolony and its portfolio companies.
+- Built [OpenBrush](https://github.com/Supercolony-net/openbrush-contracts), the first library of standard WASM contracts in the Polkadot community (OpenZeppelin for ink!). ArtZero, RMRK, Phala, Starlay Finance and Astar built contracts on it, and its crates have over 20,000 downloads on [crates.io](https://crates.io/crates/openbrush).
+- Landed [23 PRs](https://github.com/use-ink/ink/pulls?q=is%3Apr+is%3Amerged+author%3Axgreenx) in ink! itself (2021–2023), among them a simpler [storage syntax](https://github.com/use-ink/ink/pull/1331) and smaller contracts from splitting [push and pull](https://github.com/use-ink/ink/pull/1174) out of the dispatch.
 
-The main idea of the project is decentralized storage(DFMS written on Golang) built on top of
-the blockchain(C++) with an execution layer for smart contracts(WASM Rust/TS Assemblyscript).
-- Design(for the blockchain and DFMS) a new, more secure version of the storage with an improved flow for users and storage providers.
-- Implemented main plugins(analogs of Cosmos Modules but on C++) of new business logic on the blockchain.
-- Refactored the logic of the Merkel tree calculation and optimized(x2) the work of the unconfirmed cache.
-- Refactored the [Golang SDK](https://github.com/proximax-storage/go-xpx-chain-sdk) to be compatible with a new blockchain version.
-- Fully reworked the execution level of the DFMS:
-  - Implemented a new system of events to parallelize the execution.
-    - fix previous bugs related to conflicting executions.
-  - Changed the storage's workflow to lock only data cells related to execution instead of the whole storage.
-  - Added support for new host's functions
-    - integrated them into VM to increase the functionality.
-  - Designed and implemented the consensus of executors for non-deterministic operations(e.g. HTTP requests)
-- Implemented simple [TS Assemblyscript](https://github.com/proximax-storage/ts-xpx-supercontract-sdk) to write smart contracts with TypeScript
-  - compile them into WASM to run on executors.
-- Refactored IPFS Merkle DAG module of the file system to be compatible with blockchain structure.
-- Debugging and fixing bugs on the blockchain side related to
-  - inconsistent state due to incorrect state reverts
-  - corrupted pointers
-  - vulnerabilities related to DDoS
-  - invalid transaction propagation
+**Go/C++/Rust Core Blockchain Developer** [ProximaX](https://www.proximax.io) _(April 2020 – April 2021)_: made execution parallel in DFMS, a decentralized storage on a blockchain, and wrote its storage protocol, C++ chain plugins and an [AssemblyScript SDK](https://github.com/proximax-storage/ts-xpx-supercontract-sdk) for smart contracts.
 
-**C++/GO Blockchain Developer** [482.solutions](https://482.solutions) _(August 2018 - April 2020)_
+**C++/Go Blockchain Developer** [482.solutions](https://482.solutions) _(August 2018 – April 2020)_: customized the NEM blockchain through plugins, made common transactions 3× faster, and wrote the first version of DFMS and much of the chain's [Golang SDK](https://github.com/proximax-storage/go-xpx-chain-sdk).
 
-It was a company where I started work with blockchain.
-The main project was the customization and updating of the NEM blockchain,
-adding new features, new plugins, performance testing, and optimizations.
-Side projects were related to the integration of the blockchain with IoT.
-- Added metrics into the code and created a framework for performance testing of the blockchain.
-  Based on the results of the testing:
-  - Optimized the processing of common transactions(x3) and custom transactions(x1.5).
-  - Found and fixed several bugs with race conditions and reported them to the NEM team.
-  - Found vulnerability with DDoS protection against invalid transactions that we fixed by changing the token economic model.
-  - Those metrics and that framework were used during network upgrades to find and fix regressions.
-- Designed and developed the first version of DFMS and integrated it with the blockchain. Integration includes:
-  - Implement new plugins on the blockchain to support storage manipulations and charge tokens for storage usage.
-  - Actualization and refactoring of the [Golang SDK](https://github.com/proximax-storage/go-xpx-chain-sdk) for interactions with blockchain.
-  - Integration of new SDK and business logic into DFMS and CLI.
-  - All changes include the unit and e2e testing.
-- Developed a C++ SDK to interact with NEM/ProximaX blockchain from IoT devices.
-- Developed several examples of how IoT devices can interact with blockchain to show
-  various use cases where blockchain can be integrated into real life.
+**Earlier** _(2015 – 2018)_: Junior Haxe/C++ Developer at [The Product Engine](https://www.productengine.com) (2016 – 2018), Junior C++/Qt Developer at [ODISW](http://sprut-ow.net) (2016) and Junior Swift/Objective-C Developer, freelance (2015 – 2016).
 
-The work also included CI, adding and gathering logs from different users and their analysis via kibana and elasticsearch.
+## 📖 Education
+**Master's in Applied Mathematics**, [Odesa I. I. Mechnikov National University](http://onu.edu.ua/en/) _(2018 – 2020)_
 
-**Junior Haxe/C++ Developer** [The Product Engine](https://www.productengine.com) _(October 2016 - August 2018)_
-
-Most tasks were support and development of a new UI(Haxe) for different DVRs.
-But also were tasks related to performance, rendering, memory leaks, debugging and implementing a new API on the backend side.
-- Refactored OneLineGuide(a separate screen to easily navigate TV shows)
-  to be compatible with the new UI. Changed the layout logic to work faster and send fewer requests.
-- Reimplemented the logic of the backend for Filtered Guide(a separate screen allows filtering content) to not crash with searches with a lot of content.
-- Removed a lot of memory leaks during image loading and caching and decreased the application's memory consumption two times.
-- Fixed different bugs related to text rendering in OpenFL on different platforms.
-- Found the root cause of several strange issues that were faced by some users sometimes via objdumping and debugging assembler code.
-
-During the work, I used a lot of Splunk to analyze the performance and stability of the screen developed by the team.
-
-**Junior C++/QT Developer** [ODISW](http://sprut-ow.net) _(January 2016 - June 2016)_
-Development of city lighting management project for several cities in Ukraine: Kirovograd, Mariupol, Mykolaiv, Theodosius, etc.
-- Stabilization of the project to avoid crashes.
-- Developed a new type of the user's terminal from scratch to work with an advanced electric control system remotely.
-
-**Junior Swift/Objective-C** Freelance _(Jul 2015 - January 2016)_
-Developing an application for managing surveillance cameras from IOS(iPhone or iPad) via FFmpeg.
-POC of the client application and the MVP were developed quickly.
-After the designer created mockups, I applied them to the project.
-The project is not live in the App Store cause the customer changed his plans.
-
-## 📖  Education
-**Diploma Master's degree in the Applied Mathematics.** in Odessa National University I.I.Mechnikov<br>
-[Mechnikov University](http://onu.edu.ua/en/) - Odessa, Ukraine _(2018 - 2020)_
-
-**Diploma Bachelor of the Applied Mathematics** in Odessa National University I.I.Mechnikov<br>
-[Mechnikov University](http://onu.edu.ua/en/) - Odessa, Ukraine _(2014 - 2018)_
-
-**[Data Science: Deep Learning in Python](https://www.udemy.com/course/data-science-deep-learning-in-python/)** on Udemy<br>
-[Course Udemy](https://www.udemy.com) by Lazy Programmer Inc. _(2018)_
+**Bachelor's in Applied Mathematics**, [Odesa I. I. Mechnikov National University](http://onu.edu.ua/en/) _(2014 – 2018)_
 
 ## 🏆 Accomplishments
 
-**Desktop Sharing Application** _(2019)_ <br>
-Developed an analog of TeamViewer for local usage called [Desktop Sharing](https://github.com/xgreenx/desktop-sharing)
-via go-libp2p, c-go, and FFmpeg.
+**Desktop Sharing Application** _(2019)_: [Desktop Sharing](https://github.com/xgreenx/desktop-sharing), a TeamViewer for local networks on go-libp2p, cgo and FFmpeg.
 
-**24th place on ½ ACM-ICPC programming olympiad** _(2017)_ <br>
-My team [ONU_Luckomotive](https://icpc.global/regionals/finder/SEERC-2017/standings).
+**24th place, ACM ICPC SEERC 2017** (team [ONU_Luckomotive](https://icpc.global/regionals/finder/SEERC-2017/standings))
 
-**Solved many programming olympiad problems** _(2016-2017)_ <br>
-To improve my skill in olympiad programming solved many problems on different online platforms for training:
-- [Timus](http://acm.timus.ru/author.aspx?id=189179)
-- [Codeforces](http://codeforces.com/profile/xgreenx9999)
-- [E-olymp](https://www.e-olymp.com/ru/users/XGreenX99)
+**Solved many programming olympiad problems** _(2016–2017)_ on [Timus](http://acm.timus.ru/author.aspx?id=189179), [Codeforces](http://codeforces.com/profile/xgreenx9999) and [E-olymp](https://www.e-olymp.com/ru/users/XGreenX99).
 
 ## 👤 About
 I have an inquisitive mind and enjoy solving different problems. I like to come up with a solution to the problem,
