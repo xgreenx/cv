@@ -18,11 +18,11 @@ I am looking for a principal engineer role, remote or in Portugal. I prefer to d
 
 ## 💼 Work experience
 
-**Own project** _(September 2026 – now)_: co-founded [handles.link](https://handles.link), which sends crypto to an X, Google or GitHub handle. Designed the initial protocol, did the infrastructure, and reviewed most of the stuff in the contracts and the indexer. We launched it in December 2026, and it is ready. The next product is already designed and has a prototype, and now I am finishing its technical part. I will hand everything over to my co-founder before I start a new job.
+**Own project** _(September 2026 – now)_: co-founded [handles.link](https://handles.link), which sends crypto to an X, Google or GitHub handle. Designed the initial protocol, did the infrastructure, and reviewed most of the stuff in the contracts and the indexer. We launched it in December 2026. Now I am finishing the technical part of the next product, and I will hand everything over to my co-founder before I start a new job.
 
 **Rust Core Team Lead** [Fuel](https://fuel.network) _(August 2022 – August 2026)_
 
-Started as a Rust Core Blockchain Developer and was promoted to Team Lead of the client team after 9 months. Left after 4 years, as I agreed with the company long before.
+Started as a Rust Core Blockchain Developer and was promoted to Team Lead of the client team after 9 months.
 
 **As a developer**
 
@@ -30,9 +30,9 @@ Started as a Rust Core Blockchain Developer and was promoted to Team Lead of the
 
 **o2:** wrote almost the whole backend of the [exchange](https://o2.app) and its Rust client: 80% of its Rust code by `git blame` at the last commit. Outside traders did over $1.7B of volume there ([DefiLlama](https://defillama.com/dexs/o2-exchange)).
 
-Usually an exchange matches orders in the memory of one server. In o2 everything happens in the contracts on a real blockchain: each order is a transaction that goes through the p2p network, the VM and the storage. The backend indexes the chain in real time, simulates the order book, streams events to the traders and handles rollbacks. So the numbers of o2 are for the whole blockchain, not for one server.
+Usually an exchange matches orders in the memory of one server. In o2 everything happens in the contracts on a real blockchain: each order is a transaction that goes through the p2p network, the VM and the storage. The backend indexes the chain in real time, simulates the order book, streams events to the traders and handles rollbacks.
 
-Also wrote the market-making bot of o2. Its purpose was to give traders a low spread, not to earn: it kept the spread between 0.15 and 5 bps. With 3–5 bps it was making profit, under 1 bps it was not. But o2 was ours, so almost everything was coming back, and overall it was about net zero. The bot sent 20–30 transactions a second on average and 100–150 at peak.
+Also wrote the market-making bot of o2. It was made to give traders a low spread and kept it between 0.15 and 5 bps, and overall it was about net zero for us. The bot sent 20–30 transactions a second on average and 100–150 at peak.
 
 **Throughput:** before the improvements, o2 could do only 50 orders a second. At the end we achieved 400–500. For that we had a meeting with the compiler team and were discussing what we can improve. Made the VM faster, then another gain was our [gas costs](https://github.com/FuelLabs/chain-configuration/pull/65): an o2 order went from 962k to 491k gas. It is where removing the per-contract Merkle trees helped a lot (my design, implemented by the team). The compiler itself also gave a good gain. More orders per second allowed us to go from 4 markets to 10 or 11.
 
@@ -50,8 +50,8 @@ Other things in the codebase:
 The company changed its priorities, so these two stayed as prototypes.
 
 **Parallel execution:** designed the parallel executor and its scheduler, and made the [first prototype](https://github.com/FuelLabs/fuel-core/commit/7615f6f6fbb80665b93f44c770fca7d47f9fadf7) and the skeleton from which the team continued.
-- **The idea (lanes):** on Fuel a transaction says in advance which contracts it uses. So the longest queue of one contract goes to one worker, and the rest is packed around it. Nothing is executed twice.
-- **Simulator:** at the end, in free time, compared ten scheduling strategies, Block-STM and Calvin among them. On a load like o2 with 8 workers, lanes were about 6 times faster than sequential execution. Block-STM was only 2 times faster, because it executes conflicting orders again.
+- **The idea (lanes):** on Fuel a transaction says in advance which contracts it uses. So the longest queue of one contract goes to one worker, and the rest is packed around it. So a transaction never needs to be executed again.
+- **Simulator:** at the end, in free time, compared ten scheduling strategies, Block-STM and Calvin among them. On a load like o2 with 8 workers, in the simulator lanes were about 6 times faster than sequential execution. Block-STM was only 2 times faster, because it executes conflicting orders again.
 - **Local node:** with 8 workers and 8 times the block gas limit, the [latest prototype](https://github.com/FuelLabs/fuel-core/commits/feature/handle-multi-contract-txs?author=xgreenx) held about 2,800 orders a second, with peaks above 3,200. Other nodes get the blocks via p2p and need to catch up, so validation should be about 3 times faster than the block time. It took 0.23 seconds on average, against 0.94 with sequential execution.
 
 **Fault proving:** designed the whole way how the fault proving games should work and what the roles are, and made the [initial prototype](https://github.com/FuelLabs/prover-poc) in SP1, with the same executor that runs the orders of o2. In February 2025 the testnet was 1–2 months from running on fault proofs.
