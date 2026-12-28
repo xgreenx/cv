@@ -51,7 +51,7 @@ Overall there are many more things in the codebase. For example, syncing of 2 mi
 
 **As the team lead**
 
-In these years we delivered the mainnet version of `fuel-core` (October 2024) and performed several major upgrades of the network. However, it was not due to my leadership skills. The team was simply good and was able to manage (almost) on its own. I was coordinating and reviewing changes.
+In these years we delivered the mainnet version of `fuel-core` (October 2024) and performed several major upgrades of the network. It was easy to ship, because the team was good and was able to manage (almost) on its own. I was coordinating and reviewing changes.
 
 - Usually a feature or an idea started from my explanation on a call, often in Excalidraw. Then other people were investigating. Sometimes it started from my branch with many changes inside, like for the [memory rework](https://github.com/FuelLabs/fuel-vm/pull/697/commits) of the VM.
 - Forbade [recursions](https://github.com/FuelLabs/fuel-core/pull/2330) in GraphQL, calibrated all endpoints and measured the speed of the node in each case.
