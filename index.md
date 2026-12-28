@@ -8,20 +8,21 @@ Led the Rust client team at [Fuel](https://fuel.network), an Ethereum L2. We wer
 
 What I am most proud of:
 - **36 upgrades of mainnet without a halt.** Designed and implemented the forkless upgrades that made it possible.
-- **[o2](https://o2.app)**, an exchange with an order book. Wrote almost its whole backend. Nearly all transactions of the network are its orders, and outside traders did over $1.7B of volume there.
+- **[o2](https://o2.app)**, an exchange where each order is executed by a smart contract on the blockchain. Wrote almost its whole backend. Outside traders did over $1.7B of volume there, and a trade usually gets its result in 16 ms through the whole network.
 - **Speed.** Together with the compiler team we made o2 go from 50 to 400–500 orders a second. Syncing of 2 million blocks took 4 hours, and now it is 20 minutes.
+- **Parallel execution**, as a prototype: about 2,800 orders a second on a local node.
 
 Started to work with blockchains in 2018 and became the [top committer](https://github.com/FuelLabs/fuel-core/graphs/contributors) of `fuel-core`.
 
-I am looking for a role like a principal engineer, remote or in Portugal. I prefer to design, prototype, optimize and write code, not to manage people.
+I am looking for a principal engineer role, remote or in Portugal. I prefer to design, prototype, optimize and write code, not to manage people.
 
 ## 💼 Work experience
 
-**Own project** _(September 2026 – now)_: co-founded [handles.link](https://handles.link), which sends crypto to an X, Google or GitHub handle. Designed the initial protocol, did the infrastructure, and reviewed most of the stuff in the contracts and the indexer. We launched it in December 2026. Right now I design its next iterations. Once I start a new job, I leave the project completely, and my co-founder goes on with it.
+**Own project** _(September 2026 – now)_: co-founded [handles.link](https://handles.link), which sends crypto to an X, Google or GitHub handle. Designed the initial protocol, did the infrastructure, and reviewed most of the stuff in the contracts and the indexer. We launched it in December 2026, and it is ready. The next product is already designed and has a prototype, and now I am finishing its technical part. I will hand everything over to my co-founder before I start a new job.
 
 **Rust Core Team Lead** [Fuel](https://fuel.network) _(August 2022 – August 2026)_
 
-Started as a Rust Core Blockchain Developer and was promoted to Team Lead of the client team after 9 months.
+Started as a Rust Core Blockchain Developer and was promoted to Team Lead of the client team after 9 months. Left after 4 years, as I agreed with the company long before.
 
 **As a developer**
 
@@ -29,19 +30,20 @@ Started as a Rust Core Blockchain Developer and was promoted to Team Lead of the
 
 **o2:** wrote almost the whole backend of the [exchange](https://o2.app) and its Rust client: 80% of its Rust code by `git blame` at the last commit. Outside traders did over $1.7B of volume there ([DefiLlama](https://defillama.com/dexs/o2-exchange)).
 
-Also wrote the market-making bot of o2. Its purpose was to give traders a low spread, not to earn: it kept the spread between 0.15 and 5 bps. With 3–5 bps it was making profit, under 1 bps it was not. But o2 was ours, so almost everything was coming back, and overall it was about net zero. The bot sent 20–30 transactions a second on average, about a third of all orders, and 100–150 at peak.
+Usually an exchange matches orders in the memory of one server. In o2 everything happens in the contracts on a real blockchain: each order is a transaction that goes through the p2p network, the VM and the storage. The backend indexes the chain in real time, simulates the order book, streams events to the traders and handles rollbacks. So the numbers of o2 are for the whole blockchain, not for one server.
+
+Also wrote the market-making bot of o2. Its purpose was to give traders a low spread, not to earn: it kept the spread between 0.15 and 5 bps. With 3–5 bps it was making profit, under 1 bps it was not. But o2 was ours, so almost everything was coming back, and overall it was about net zero. The bot sent 20–30 transactions a second on average and 100–150 at peak.
 
 **Throughput:** before the improvements, o2 could do only 50 orders a second. At the end we achieved 400–500. For that we had a meeting with the compiler team and were discussing what we can improve. Made the VM faster, then another gain was our [gas costs](https://github.com/FuelLabs/chain-configuration/pull/65): an o2 order went from 962k to 491k gas. It is where removing the per-contract Merkle trees helped a lot (my design, implemented by the team). The compiler itself also gave a good gain. More orders per second allowed us to go from 4 markets to 10 or 11.
 
 **Latency:** Fuel makes a block once a second, but a trade on o2 gets its result in 16 ms at p50 and 90 ms at p99. It is the whole way from the client, through the o2 server and a sentry node, to the block producer and back. For that I added [subscriptions](https://github.com/FuelLabs/fuel-core/pull/3074) to pre-confirmations: the producer sends the result via p2p right after it executes the transaction.
 
-Overall there are many more things in the codebase. For example, syncing of 2 million blocks took 4 hours, and [now it is 20 minutes](https://github.com/FuelLabs/fuel-core/pull/1916). The other things are:
+Other things in the codebase:
+- Syncing of 2 million blocks took 4 hours, and [now it is 20 minutes](https://github.com/FuelLabs/fuel-core/pull/1916).
 - The VM is about 30% faster after two or three rounds of my optimizations. In one of them I turned the one big `match` into a [trait](https://github.com/FuelLabs/fuel-vm/commit/54c60e77890c25812a97ed614aaaedfdf703f6f4) that is implemented per opcode. Other VMs have a vector of functions for it, but in our case the code is still readable. For another one I made a [branch](https://github.com/FuelLabs/fuel-vm/commit/1da2f7f3c778c4b501888e8b56e5b33e370374f4) with many optimizations, and a colleague was taking the useful changes from it one by one.
 - Compression for the DA layer was my design, with an [example](https://github.com/FuelLabs/fuel-vm/commit/54a3d65e1f9d7ec655dc1e51b3f82370eb807af2) of how it can be done. Then the team took it into work. With it the network posts about 3 times fewer bytes than with gzip alone.
-- [Pooled connections](https://github.com/FuelLabs/fuel-core/pull/3313) in the client: the `Submitted` status of a transaction was coming 70–100 ms later than the answer to a simple submit, and now it is only a few milliseconds later.
 - Designed the storage of the node. In [one of the PRs](https://github.com/FuelLabs/fuel-core/pull/1141) a row cache made object loads 2 times faster, and contract deserialization went from 53% to 10% of the profile.
 - We did research and found that fewer reads of the storage and slots that store more than 32 bytes give a huge win. It is what we implemented as [dynamic storage](https://github.com/FuelLabs/fuel-vm/pull/982). Just the contracts of o2 were not migrated to it.
-- Wrote a [fuzzer](https://github.com/FuelLabs/fuel-core/pull/2162/commits/8a746bf26f7ad5cdbbd71eaf90aa5bc758a1e6af) for the transaction pool, which found a lot of errors.
 
 **Designed, but not on mainnet when I left**
 
@@ -52,7 +54,7 @@ The company changed its priorities, so these two stayed as prototypes.
 - **Simulator:** at the end, in free time, compared ten scheduling strategies, Block-STM and Calvin among them. On a load like o2 with 8 workers, lanes were about 6 times faster than sequential execution. Block-STM was only 2 times faster, because it executes conflicting orders again.
 - **Local node:** with 8 workers and 8 times the block gas limit, the [latest prototype](https://github.com/FuelLabs/fuel-core/commits/feature/handle-multi-contract-txs?author=xgreenx) held about 2,800 orders a second, with peaks above 3,200. Other nodes get the blocks via p2p and need to catch up, so validation should be about 3 times faster than the block time. It took 0.23 seconds on average, against 0.94 with sequential execution.
 
-**Fault proving:** designed the whole way how the fault proving games should work and what the roles are, and made the [initial prototype](https://github.com/FuelLabs/prover-poc) with our executor in SP1. In February 2025 the testnet was 1–2 months from running on fault proofs.
+**Fault proving:** designed the whole way how the fault proving games should work and what the roles are, and made the [initial prototype](https://github.com/FuelLabs/prover-poc) in SP1, with the same executor that runs the orders of o2. In February 2025 the testnet was 1–2 months from running on fault proofs.
 
 **As the team lead**
 
@@ -60,16 +62,13 @@ In these years we delivered the mainnet version of `fuel-core` (October 2024) an
 
 - Usually a feature or an idea started from my explanation on a call, often in Excalidraw. Then other people were investigating. Sometimes it started from my branch with many changes inside, like for the [memory rework](https://github.com/FuelLabs/fuel-vm/pull/697/commits) of the VM.
 - My design decisions in the [specification](https://github.com/FuelLabs/fuel-specs/pull/567), like new opcodes and transactions, later caused changes in the VM, the node, the SDKs and the compiler. So I was working with all these teams.
-- Forbade [recursions](https://github.com/FuelLabs/fuel-core/pull/2330) in GraphQL, calibrated all endpoints and measured the speed of the node in each case.
 - Discussed the roadmap with the CTO, sometimes the CEO. Usually my part was to propose technical solutions, what can be done and what can't, and to say how long a feature will take with the current number of people. Based on that we were deciding what to implement and if we need to hire more. Also interviewed all new candidates into the team.
 - Was on PagerDuty together with the monitoring and DevOps teams. It was forks, high CPU usage, missed transactions, and strange behavior of the transaction pool and GraphQL.
 - At some point, the team accepted my proposal to do refactoring of the whole `fuel-core`, and we started collaborative work on [it](https://github.com/FuelLabs/fuel-core/pull/839). A colleague suggested ports and adapters. We were sharing the screen and deciding what goes where. When one person was going to sleep, another one was driving.
-- Contributed to the repos of other teams, mostly to bump `fuel-core`: Rust SDK and Sway. For the TypeScript SDK made [WASM wrappers](https://github.com/FuelLabs/fuel-vm/pull/499) of `fuel-vm`, so they don't need to duplicate code.
 - Reviewed nearly 1,000 PRs ([fuel-core](https://github.com/FuelLabs/fuel-core/pulls?q=is%3Apr+reviewed-by%3Axgreenx+-author%3Axgreenx+-author%3Aapp%2Fdependabot+-author%3Aapp%2Fgithub-actions+-author%3Aapp%2Ffuel-service-user), [fuel-vm](https://github.com/FuelLabs/fuel-vm/pulls?q=is%3Apr+reviewed-by%3Axgreenx+-author%3Axgreenx+-author%3Aapp%2Fdependabot+-author%3Aapp%2Fgithub-actions+-author%3Aapp%2Ffuel-service-user)).
 
 **Rust Core Blockchain Developer** [Supercolony](https://supercolony.net) _(April 2021 – August 2022)_
 
-The work is related to evolving the ecosystem and WASM smart contract development. Except for that, there were several projects of portfolio companies related to ink! and Substrate.
 - Designed and implemented [OpenBrush](https://github.com/Supercolony-net/openbrush-contracts) as the first library (analog of OpenZeppelin) to ease WASM smart contract development in the Polkadot community. It has over 20,000 downloads on [crates.io](https://crates.io/crates/openbrush).
 - In ink! worked on features to improve the language syntax and simplify the development ([23 PRs](https://github.com/use-ink/ink/pulls?q=is%3Apr+is%3Amerged+author%3Axgreenx)), like the [storage](https://github.com/use-ink/ink/pull/1331). Also [decreased](https://github.com/use-ink/ink/pull/1174) the size of smart contracts.
 
