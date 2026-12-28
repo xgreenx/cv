@@ -40,7 +40,7 @@ Overall there are a lot of things that I touched in the codebase. For example, s
 - Fault proving. I designed the whole way how the games should work and what the roles are, and made the [initial prototype](https://github.com/FuelLabs/prover-poc) with our executor in SP1.
 - Compression for the DA layer. I designed it and implemented an example of how it can be done, before the team [took it into work](https://github.com/FuelLabs/fuel-core/pull/1609).
 - [Subscriptions](https://github.com/FuelLabs/fuel-core/pull/3074) to pre-confirmations. In o2 a trader gets one in 16 ms (p50). I also did [pooled connections](https://github.com/FuelLabs/fuel-core/pull/3313) in the client.
-- We did research and found that fewer reads of the storage and [slots that store more than 32 bytes](https://github.com/FuelLabs/fuel-specs/issues/517) give a huge win. It is what we implemented, with my proposal of [cold and hot storage charges](https://github.com/FuelLabs/fuel-vm/issues/983).
+- We did research and found that fewer reads of the storage and [slots that store more than 32 bytes](https://github.com/FuelLabs/fuel-specs/issues/517) give a huge win. It is what we implemented, with my proposal of [cold and hot storage charges](https://github.com/FuelLabs/fuel-vm/issues/983). Just the contracts of o2 were not migrated to it.
 - A [fuzzer](https://github.com/FuelLabs/fuel-core/pull/2162/commits/8a746bf26f7ad5cdbbd71eaf90aa5bc758a1e6af) for the transaction pool. It found a lot of errors.
 
 **As the team lead**
