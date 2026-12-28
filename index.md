@@ -31,7 +31,7 @@ Started as a Rust Core Blockchain Developer and was promoted to Team Lead of the
 ### o2, an exchange on the blockchain
 
 - **Problem:** usually an exchange matches orders in the memory of one server. In o2 each order is a transaction that goes through the p2p network, the VM and the storage.
-- **What I did:** wrote almost the whole backend and its Rust client, 80% of the Rust code by `git blame` at the last commit. It indexes the chain in real time, simulates the order book, streams events to the traders and handles rollbacks. Also wrote the market-making bot, which was made to give traders a low spread: between 0.15 and 5 bps, with 100–150 transactions a second at peak.
+- **What I did:** wrote almost the whole backend and its Rust client, 80% of the Rust code by `git blame` at the last commit. It simulates the order book and streams events to the traders. To read the chain it uses the general [Rust indexer](https://github.com/FuelLabs/fuel-rust-indexer) that I wrote for Fuel. The indexer streams events already from pre-confirmations, before the block is made, and handles rollbacks. Also wrote the market-making bot, which was made to give traders a low spread: between 0.15 and 5 bps, with 100–150 transactions a second at peak.
 - **Result:** outside traders did over $1.7B of volume ([DefiLlama](https://defillama.com/dexs/o2-exchange)).
 
 ### 8–10 times more orders a second
