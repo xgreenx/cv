@@ -1,6 +1,6 @@
 # Anatolii Osetsymskyi
 
-_Rust engineer from Ukraine, living in Portugal (Lisbon area). Worked on the VM, the node client and the parallel execution of an Ethereum L2_  🇺🇦
+_Rust engineer from Ukraine, living in Portugal (Lisbon area). Designed and wrote a big part of an Ethereum L2: its VM, its node and the main exchange on it_  🇺🇦
 
 [Email](mailto:xgreenx9999@gmail.com) / [LinkedIn](https://www.linkedin.com/in/aostesymskyi/) / [GitHub](https://github.com/xgreenx) / [Telegram](https://t.me/xgreenx99) / +380663944720
 
@@ -14,14 +14,14 @@ I am looking for a role, remote or in Portugal, and prefer to write code and to 
 
 ## 🔧 Skills
 
-- **Rust** is the language that I prefer the most. I enjoy its features, proc macros, trait system, async syntax, and memory management.
-- **C/C++** is my first language from the university. I like its low-level stuff.
-- **Golang** - goroutines are a fantastic feature for asynchronous code.
+- **Rust** is the language that I prefer the most, and since 2021 my main one: the VM, the node, the exchange and ink! are all in it. I enjoy its proc macros, trait system, async syntax, and memory management.
+- **C/C++** is my first language from the university. Wrote blockchain plugins in it for NEM and ProximaX.
+- **Golang** - wrote an SDK and a decentralized storage in it.
 - **JavaScript/TypeScript** - every project that I worked on somehow required the usage of JS.
 
 ## 💼 Work experience
 
-**Own project** _(September 2026 – now)_: co-founded [handles.link](https://handles.link), which sends crypto to an X, Google or GitHub handle. Designed the initial protocol, did the infrastructure, and reviewed most of the stuff in the contracts and the indexer. We launched it in December 2026. Now my part is only some final technical decisions.
+**Own project** _(September 2026 – now)_: co-founded [handles.link](https://handles.link), which sends crypto to an X, Google or GitHub handle. Designed the initial protocol, did the infrastructure, and reviewed most of the stuff in the contracts and the indexer. We launched it in December 2026. Right now I work on it full time and design the next iterations. When I find a role, I am ready to switch, and my co-founder takes over the rest.
 
 **Rust Core Team Lead** [Fuel](https://fuel.network) _(August 2022 – August 2026)_
 
@@ -35,23 +35,27 @@ Also wrote the market-making bot of o2. It kept the spread between 0.15 and 5 bp
 
 Before the improvements, o2 could do only 50 orders a second. At the end we achieved 400–500. For that we had a meeting with the compiler team and were discussing what we can improve. Made the VM faster, then another gain was our [gas costs](https://github.com/FuelLabs/chain-configuration/pull/65): an o2 order went from 962k to 491k gas. It is where removing the per-contract Merkle trees helped a lot (my design, implemented by the team). The compiler itself also gave a good gain. More orders per second allowed us to go from 4 markets to 10 or 11.
 
-Designed the parallel executor and its scheduler, and made the [first prototype](https://github.com/FuelLabs/fuel-core/commit/7615f6f6fbb80665b93f44c770fca7d47f9fadf7) and the skeleton from which the team continued. At the end, in free time, wrote a simulator and compared ten scheduling strategies in it, Block-STM and Calvin among them. Lanes won: on Fuel a transaction says in advance which contracts it uses, so the longest queue of one contract goes to one worker, and the rest is packed around it. Nothing is executed twice. On a load like o2 with 8 workers, lanes were about 6 times faster than sequential execution in the simulator, and Block-STM only 2 times, because it executes conflicting orders again. On a local node with 8 workers and 8 times the block gas limit, the [latest prototype](https://github.com/FuelLabs/fuel-core/commits/feature/handle-multi-contract-txs?author=xgreenx) held about 2,800 orders a second, with peaks above 3,200. The network also needs to sync these blocks via p2p, so validation should be about 3 times faster than the block time to be able to catch up. The blocks of such a run were validated in 0.23 seconds on average, against 0.94 with sequential execution. But we always had some changes in priorities, so it was not on mainnet when I left.
+Designed the parallel executor and its scheduler, and made the [first prototype](https://github.com/FuelLabs/fuel-core/commit/7615f6f6fbb80665b93f44c770fca7d47f9fadf7) and the skeleton from which the team continued.
+- **The idea (lanes):** on Fuel a transaction says in advance which contracts it uses. So the longest queue of one contract goes to one worker, and the rest is packed around it. Nothing is executed twice.
+- **Simulator:** at the end, in free time, compared ten scheduling strategies, Block-STM and Calvin among them. On a load like o2 with 8 workers, lanes were about 6 times faster than sequential execution. Block-STM was only 2 times faster, because it executes conflicting orders again.
+- **Local node:** with 8 workers and 8 times the block gas limit, the [latest prototype](https://github.com/FuelLabs/fuel-core/commits/feature/handle-multi-contract-txs?author=xgreenx) held about 2,800 orders a second, with peaks above 3,200. Other nodes get the blocks via p2p and need to catch up, so validation should be about 3 times faster than the block time. It took 0.23 seconds on average, against 0.94 with sequential execution.
+- **Status:** the company always had some changes in priorities, so it was not on mainnet when I left.
 
 The forkless upgrades are my design and [implementation](https://github.com/FuelLabs/fuel-core/pull/1716). Before them, each testnet was just a new chain, because we had a lot of breaking changes. Once we had a more or less stable version, we introduced the upgrades and launched mainnet. Now it is one `Upgrade` transaction, and all nodes use the new state transition function. Mainnet went through 36 upgrades this way without a halt.
 
 Overall there are many more things in the codebase. For example, syncing of 2 million blocks took 4 hours, and [now it is 20 minutes](https://github.com/FuelLabs/fuel-core/pull/1916). The other things are:
-- The VM is about 30% faster after two or three rounds of my optimizations. In one of them the one big `match` became a [trait](https://github.com/FuelLabs/fuel-vm/pull/904) that is implemented per opcode. Other VMs have a vector of functions for it, but in our case the code is still readable.
+- The VM is about 30% faster after two or three rounds of my optimizations. In one of them I turned the one big `match` into a [trait](https://github.com/FuelLabs/fuel-vm/commit/54c60e77890c25812a97ed614aaaedfdf703f6f4) that is implemented per opcode. Other VMs have a vector of functions for it, but in our case the code is still readable. For another one I made a [branch](https://github.com/FuelLabs/fuel-vm/commit/1da2f7f3c778c4b501888e8b56e5b33e370374f4) with many optimizations, and a colleague was taking the useful changes from it one by one.
 - Designed the whole way how the fault proving games should work and what the roles are, and made the [initial prototype](https://github.com/FuelLabs/prover-poc) with our executor in SP1. In February 2025 the testnet was 1–2 months from running on fault proofs, but then the company shifted its focus.
-- Compression for the DA layer was my design, with an example of how it can be done. Then the team [took it into work](https://github.com/FuelLabs/fuel-core/pull/1609). With it the network posts about 3 times fewer bytes than with gzip alone.
+- Compression for the DA layer was my design, with an [example](https://github.com/FuelLabs/fuel-vm/commit/54a3d65e1f9d7ec655dc1e51b3f82370eb807af2) of how it can be done. Then the team took it into work. With it the network posts about 3 times fewer bytes than with gzip alone.
 - Added [subscriptions](https://github.com/FuelLabs/fuel-core/pull/3074) to pre-confirmations. A trade on o2 gets one in 16 ms at p50 and 90 ms at p99, from the client and back.
-- [Pooled connections](https://github.com/FuelLabs/fuel-core/pull/3313) in the client cut the wait for the status of a transaction from 70–100 ms to a few milliseconds.
+- [Pooled connections](https://github.com/FuelLabs/fuel-core/pull/3313) in the client: the `Submitted` status of a transaction was coming 70–100 ms later than the answer to a simple submit, and now it is only a few milliseconds later.
 - Designed the storage of the node. In [one of the PRs](https://github.com/FuelLabs/fuel-core/pull/1141) a row cache made object loads 2 times faster, and contract deserialization went from 53% to 10% of the profile.
 - We did research and found that fewer reads of the storage and slots that store more than 32 bytes give a huge win. It is what we implemented as [dynamic storage](https://github.com/FuelLabs/fuel-vm/pull/982). Just the contracts of o2 were not migrated to it.
 - Wrote a [fuzzer](https://github.com/FuelLabs/fuel-core/pull/2162/commits/8a746bf26f7ad5cdbbd71eaf90aa5bc758a1e6af) for the transaction pool, which found a lot of errors.
 
 **As the team lead**
 
-In these years we delivered the mainnet version of `fuel-core` (October 2024) and performed several major upgrades of the network. It was easy to ship, because the team was good and was able to manage (almost) on its own. I was coordinating and reviewing changes.
+In these years we delivered the mainnet version of `fuel-core` (October 2024) and performed several major upgrades of the network. We did it all together, and everyone had their part in it. I was leading the team, but was also writing features myself and working on many things side by side with my coworkers. The team was good and was able to manage (almost) on its own.
 
 - Usually a feature or an idea started from my explanation on a call, often in Excalidraw. Then other people were investigating. Sometimes it started from my branch with many changes inside, like for the [memory rework](https://github.com/FuelLabs/fuel-vm/pull/697/commits) of the VM.
 - Forbade [recursions](https://github.com/FuelLabs/fuel-core/pull/2330) in GraphQL, calibrated all endpoints and measured the speed of the node in each case.
