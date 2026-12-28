@@ -6,7 +6,7 @@ _Rust engineer from Ukraine, living in Portugal (Lisbon area). Worked on the VM,
 
 Led the Rust client team at [Fuel](https://fuel.network), an Ethereum L2. We were 5 engineers on average and 8 at some point, and our work is the node [`fuel-core`](https://github.com/FuelLabs/fuel-core), the [FuelVM](https://github.com/FuelLabs/fuel-vm) and the [specification](https://github.com/FuelLabs/fuel-specs). Today the network does about 6 million transactions a day ([ETHBEAT, formerly L2BEAT](https://ethbeat.org/layer2s/projects/fuel)), and its bridge held [$318M](https://defillama.com/protocol/fuel-bridge) at its peak.
 
-Nearly all of them are orders of [o2](https://o2.app), an exchange with an order book. Almost its whole backend is my work of 2025–2026.
+Nearly all of these transactions are orders of [o2](https://o2.app), an exchange with an order book. Almost its whole backend is my work of 2025–2026.
 
 Started to work with blockchains in 2018 and became the [top committer](https://github.com/FuelLabs/fuel-core/graphs/contributors) of `fuel-core`.
 
@@ -29,7 +29,11 @@ Started as a Rust Core Blockchain Developer and was promoted to Team Lead of the
 
 **As a developer**
 
-Wrote almost the whole backend of [o2](https://o2.app) and its Rust client: 80% of its Rust code by `git blame` at the last commit. Outside traders did over $1.7B of volume there ([DefiLlama](https://defillama.com/dexs/o2-exchange)). Also wrote the market-making bot of o2. It kept the spread between 0.15 and 5 bps and sent 20–30 transactions a second on average, about a third of all orders, and 100–150 at peak. Before the improvements, o2 could do only 50 orders a second. At the end we achieved 400–500. For that we had a meeting with the compiler team and were discussing what we can improve. Made the VM faster, then another gain was our [gas costs](https://github.com/FuelLabs/chain-configuration/pull/65): an o2 order went from 962k to 491k gas. It is where removing the per-contract Merkle trees helped a lot (my design, implemented by the team). The compiler itself also gave a good gain. More orders per second allowed us to go from 4 markets to 10 or 11.
+Wrote almost the whole backend of [o2](https://o2.app) and its Rust client: 80% of its Rust code by `git blame` at the last commit. Outside traders did over $1.7B of volume there ([DefiLlama](https://defillama.com/dexs/o2-exchange)).
+
+Also wrote the market-making bot of o2. It kept the spread between 0.15 and 5 bps and sent 20–30 transactions a second on average, about a third of all orders, and 100–150 at peak.
+
+Before the improvements, o2 could do only 50 orders a second. At the end we achieved 400–500. For that we had a meeting with the compiler team and were discussing what we can improve. Made the VM faster, then another gain was our [gas costs](https://github.com/FuelLabs/chain-configuration/pull/65): an o2 order went from 962k to 491k gas. It is where removing the per-contract Merkle trees helped a lot (my design, implemented by the team). The compiler itself also gave a good gain. More orders per second allowed us to go from 4 markets to 10 or 11.
 
 Designed the parallel executor and its scheduler, and made the [first prototype](https://github.com/FuelLabs/fuel-core/commit/7615f6f6fbb80665b93f44c770fca7d47f9fadf7) and the skeleton from which the team continued. At the end, in free time, wrote a simulator and compared ten scheduling strategies in it, Block-STM and Calvin among them. On a local node with 8 workers and 8 times the block gas limit, the [latest prototype](https://github.com/FuelLabs/fuel-core/commits/feature/handle-multi-contract-txs?author=xgreenx) held about 2,800 orders a second, with peaks above 3,200, against about 400 with sequential execution and the usual limit. But we always had some changes in priorities, so it was not on mainnet when I left.
 
