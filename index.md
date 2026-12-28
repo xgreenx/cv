@@ -46,7 +46,7 @@ Overall there are many more things in the codebase. For example, syncing of 2 mi
 - Added [subscriptions](https://github.com/FuelLabs/fuel-core/pull/3074) to pre-confirmations. A trade on o2 gets one in 16 ms at p50 and 90 ms at p99, from the client and back.
 - [Pooled connections](https://github.com/FuelLabs/fuel-core/pull/3313) in the client cut the wait for the status of a transaction from 70–100 ms to a few milliseconds.
 - Designed the storage of the node. In [one of the PRs](https://github.com/FuelLabs/fuel-core/pull/1141) a row cache made object loads 2 times faster, and contract deserialization went from 53% to 10% of the profile.
-- We did research and found that fewer reads of the storage and slots that store more than 32 bytes give a huge win. It is what we implemented, with my proposal of [cold and hot storage charges](https://github.com/FuelLabs/fuel-vm/issues/983). Just the contracts of o2 were not migrated to it.
+- We did research and found that fewer reads of the storage and slots that store more than 32 bytes give a huge win. It is what we implemented as [dynamic storage](https://github.com/FuelLabs/fuel-vm/pull/982). Just the contracts of o2 were not migrated to it.
 - Wrote a [fuzzer](https://github.com/FuelLabs/fuel-core/pull/2162/commits/8a746bf26f7ad5cdbbd71eaf90aa5bc758a1e6af) for the transaction pool, which found a lot of errors.
 
 **As the team lead**
@@ -55,7 +55,7 @@ In these years we delivered the mainnet version of `fuel-core` (October 2024) an
 
 - Usually a feature or an idea started from my explanation on a call, often in Excalidraw. Then other people were investigating. Sometimes it started from my branch with many changes inside, like for the [memory rework](https://github.com/FuelLabs/fuel-vm/pull/697/commits) of the VM.
 - Forbade [recursions](https://github.com/FuelLabs/fuel-core/pull/2330) in GraphQL, calibrated all endpoints and measured the speed of the node in each case.
-- Discussed the roadmap with the CTO, sometimes the CEO. Usually my part was to say how long a feature will take with the current number of people, and that's how we were deciding if we need to hire more. Also interviewed all new candidates into the team.
+- Discussed the roadmap with the CTO, sometimes the CEO. Usually my part was to propose technical solutions, what can be done and what can't, and to say how long a feature will take with the current number of people. Based on that we were deciding what to implement and if we need to hire more. Also interviewed all new candidates into the team.
 - Was on PagerDuty together with the monitoring and DevOps teams. It was forks, high CPU usage, missed transactions, and strange behavior of the transaction pool and GraphQL.
 - At some point, the team accepted my proposal to do refactoring of the whole `fuel-core`, and we started collaborative work on [it](https://github.com/FuelLabs/fuel-core/pull/839). A colleague suggested ports and adapters. We were sharing the screen and deciding what goes where. When one person was going to sleep, another one was driving.
 - Contributed to the repos of other teams, mostly to bump `fuel-core`: Rust SDK and Sway. For the TypeScript SDK made [WASM wrappers](https://github.com/FuelLabs/fuel-vm/pull/499) of `fuel-vm`, so they don't need to duplicate code.
