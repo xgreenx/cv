@@ -55,7 +55,7 @@ Started as a Rust Core Blockchain Developer and was promoted to Team Lead of the
 ### Fault proving
 
 - **What I did:** designed how the fault proving games should work, what the roles are and what the ZK proofs cover. Compression of the blocks needed its own game, and we designed it together. Made the executor of the node [`no_std`](https://github.com/FuelLabs/fuel-core/pull/2040) and wrote the [first prototype](https://github.com/FuelLabs/prover-poc/blob/8479e26da60ccfb0b94a66eedb97387844b5fd81/sp1/prover/src/lib.rs#L110), which runs it in SP1 on a block from a real node.
-- **Result:** a proof of a block took about an hour on my machine without a GPU, and about half a minute in the SP1 network. In February 2025 the testnet was 1–2 months from running on fault proofs. Then the company shifted its focus.
+- **Result:** in February 2025 the testnet was 1–2 months from running on fault proofs. Then the company shifted its focus.
 
 ### Storage, sync and data
 
