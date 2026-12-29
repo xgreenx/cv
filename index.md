@@ -14,7 +14,7 @@ In short:
 - Designed the parallel execution and wrote its first prototype. On a local node with 8 workers and 8 times the block gas limit, a block is validated in 0.23 seconds, against 0.94 with sequential execution. In the simulator it is about 6 times faster than sequential execution on a load like o2, and Block-STM only 2 times.
 - Designed the fault proving and wrote its first prototype, which proves a block from a real node in SP1.
 
-I am looking for a principal engineer role, remote or in Portugal. I prefer to design, prototype, optimize and write code, not to manage people. Work with blockchains since 2018.
+I prefer to design, prototype, optimize and write code, not to manage people. Work with blockchains since 2018.
 
 ## 💼 Work experience
 
