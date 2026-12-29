@@ -20,7 +20,7 @@
     {% if site.github.is_project_page %}
     <a href="{{ site.github.repository_url }}" class="btn">View on GitHub</a>
     {% endif %}
-    <a href="{{ site.github.repository_url }}/releases/download/latest/Anatolii_Osetymskyi_CV.pdf" class="btn">Download PDF</a>
+    <a href="{{ site.github.repository_url }}/releases/download/latest/Anatolii_Osetsymskyi_CV.pdf" class="btn">Download PDF</a>
 </header>
 
 <main id="content" class="main-content" role="main">
@@ -38,6 +38,63 @@
         width: 1em;
         margin: 0 .05em 0 .1em;
         vertical-align: -0.1em;
+    }
+
+    /* The PDF of the CV is this page as the browser prints it. */
+    @page {
+        size: A4;
+        margin: 12mm 14mm;
+    }
+
+    @media print {
+        #skip-to-content, .page-header, .site-footer {
+            display: none;
+        }
+
+        .main-content {
+            max-width: none;
+            padding: 0;
+            font-size: 9.3pt;
+            line-height: 1.36;
+            color: #222;
+        }
+
+        .main-content h1 {
+            margin: 0 0 4pt;
+            font-size: 20pt;
+        }
+
+        .main-content h2 {
+            margin: 9pt 0 3pt;
+            font-size: 14pt;
+        }
+
+        .main-content h3 {
+            margin: 7pt 0 2pt;
+            font-size: 11pt;
+        }
+
+        .main-content p, .main-content ul {
+            margin: 0 0 4pt;
+        }
+
+        .main-content ul {
+            padding-left: 16pt;
+        }
+
+        .main-content code {
+            font-size: 8.5pt;
+            white-space: nowrap;
+            padding: 0 1.5pt;
+        }
+
+        .main-content h1, .main-content h2, .main-content h3 {
+            break-after: avoid;
+        }
+
+        .main-content li, .main-content p {
+            break-inside: avoid;
+        }
     }
 </style>
 <script src="https://unpkg.com/twemoji@14.0.2/dist/twemoji.min.js"></script>

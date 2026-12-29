@@ -6,22 +6,32 @@ on:
     types:
       - completed
 
+permissions:
+  contents: write
+
 jobs:
   pdf:
-    runs-on: ubuntu-22.04
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - name: Convert site into PDF
+      - name: Print the site into a PDF
+        env:
+          SITE: https://xgreenx.github.io/cv/
+          PAGE: ${{ github.event.workflow_run.head_sha }}
         run: |
-          wget https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-3/wkhtmltox_0.12.6.1-3.jammy_amd64.deb
-          sudo apt install ./wkhtmltox_0.12.6.1-3.jammy_amd64.deb
-          wkhtmltopdf --user-style-sheet "file://${PWD}/pdf.css" https://xgreenx.github.io/cv/ cv.pdf
+          # The site's cache may give the page from before for ten minutes. The new one names its commit.
+          until curl -fsS -o page.html "$SITE" && grep -qF "style.css?v=$PAGE" page.html; do sleep 10; done
+          # Chrome prints this copy, since the cache keeps another one for browsers.
+          sed -i "s|<head>|<head><base href=\"$SITE\">|" page.html
+          google-chrome --headless=new --no-pdf-header-footer --virtual-time-budget=15000 \
+            --print-to-pdf=Anatolii_Osetsymskyi_CV.pdf "file://$PWD/page.html"
+          test "$(wc -c < Anatolii_Osetsymskyi_CV.pdf)" -gt 50000
 
-      - name: Upload cv to release
-        uses: svenstaro/upload-release-action@v2
-        with:
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          file: cv.pdf
-          asset_name: Anatolii_Osetymskyi_CV.pdf
-          tag: latest
-          overwrite: true
-          body: "PDF version of the latest CV"
+      # Links to the name with a missing letter are in CVs that were sent already.
+      - name: Put the PDF into the release under its name and its old one
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp Anatolii_Osetsymskyi_CV.pdf Anatolii_Osetymskyi_CV.pdf
+          gh release upload latest Anatolii_Osetsymskyi_CV.pdf Anatolii_Osetymskyi_CV.pdf --clobber -R "$GITHUB_REPOSITORY"

@@ -14,7 +14,7 @@ In short:
 - Designed the parallel execution and wrote its first prototype. On a local node with 8 workers and 8 times the block gas limit, a block is validated in 0.23 seconds, against 0.94 with sequential execution. In the simulator it is about 6 times faster than sequential execution on a load like o2, and Block-STM only 2 times.
 - Designed the fault proving and wrote its first prototype, which proves a block from a real node in SP1.
 
-I am looking for a principal engineer role, remote or in Portugal. I prefer to design, prototype, optimize and write code, not to manage people. Work with blockchains since 2018.
+I prefer to design, prototype, optimize and write code, not to manage people. Work with blockchains since 2018.
 
 ## 💼 Work experience
 
@@ -76,7 +76,7 @@ In these years we delivered the mainnet version of `fuel-core` (October 2024) an
 - I proposed to refactor the whole `fuel-core`. A colleague came up with the [architecture](https://github.com/FuelLabs/fuel-core/pull/663), and then we all did the change together on a shared screen. The first step was my [split of the main types](https://github.com/FuelLabs/fuel-core/pull/838).
 - Reviewed nearly 1,000 PRs ([fuel-core](https://github.com/FuelLabs/fuel-core/pulls?q=is%3Apr+reviewed-by%3Axgreenx+-author%3Axgreenx+-author%3Aapp%2Fdependabot+-author%3Aapp%2Fgithub-actions+-author%3Aapp%2Ffuel-service-user), [fuel-vm](https://github.com/FuelLabs/fuel-vm/pulls?q=is%3Apr+reviewed-by%3Axgreenx+-author%3Axgreenx+-author%3Aapp%2Fdependabot+-author%3Aapp%2Fgithub-actions+-author%3Aapp%2Ffuel-service-user)).
 
-**Own project** _(September 2026 – now)_: co-founder of [handles.link](https://handles.link). It turns the handle that you already have on X, Google, GitHub or Telegram into a payment address, so you send crypto to a name and not to `0x71c…394E`.
+**Own project** _(September 2026 – now)_: co-founder and CTO of [handles.link](https://handles.link). It turns the handle that you already have on X, Google, GitHub or Telegram into a payment address, so you send crypto to a name and not to `0x71c…394E`.
 
 - You can pay a person who has no wallet yet. The money waits in a smart contract until they link their handle, and we never hold it.
 - The owner proves the account with a zero-knowledge proof that is made right in the browser, in about 5–8 seconds on an average internet connection. No new name, no app and no seed phrase.
