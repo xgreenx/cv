@@ -13,11 +13,19 @@ jobs:
   pdf:
     if: github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Print the site into a PDF
+        env:
+          SITE: https://xgreenx.github.io/cv/
+          PAGE: ${{ github.event.workflow_run.head_sha }}
         run: |
+          # The site's cache may give the page from before for ten minutes. The new one names its commit.
+          until curl -fsS -o page.html "$SITE" && grep -qF "style.css?v=$PAGE" page.html; do sleep 10; done
+          # Chrome prints this copy, since the cache keeps another one for browsers.
+          sed -i "s|<head>|<head><base href=\"$SITE\">|" page.html
           google-chrome --headless=new --no-pdf-header-footer --virtual-time-budget=15000 \
-            --print-to-pdf=Anatolii_Osetsymskyi_CV.pdf "https://xgreenx.github.io/cv/?run=$GITHUB_RUN_ID"
+            --print-to-pdf=Anatolii_Osetsymskyi_CV.pdf "file://$PWD/page.html"
           test "$(wc -c < Anatolii_Osetsymskyi_CV.pdf)" -gt 50000
 
       # Links to the name with a missing letter are in CVs that were sent already.
