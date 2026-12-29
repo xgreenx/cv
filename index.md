@@ -80,7 +80,7 @@ In these years we delivered the mainnet version of `fuel-core` (October 2024) an
 
 - You can pay a person who has no wallet yet. The money waits in a smart contract until they link their handle, and we never hold it.
 - The owner proves the account with a zero-knowledge proof that is made right in the browser. No new name, no app and no seed phrase.
-- It works on 10 networks, Ethereum, Base and Arbitrum among them, and through ENS a handle also works in wallets that never heard about us.
+- It works on 10 networks, Ethereum, Base and Arbitrum among them, and a handle also works in the wallets that support ENS.
 
 We launched it in December 2026. I designed the initial protocol, do the infrastructure and review most of the contracts and the indexer. Now I work on it full time and build the next product on top of it.
 
