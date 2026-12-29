@@ -76,7 +76,13 @@ In these years we delivered the mainnet version of `fuel-core` (October 2024) an
 - I proposed to refactor the whole `fuel-core`. A colleague came up with the [architecture](https://github.com/FuelLabs/fuel-core/pull/663), and then we all did the change together on a shared screen. The first step was my [split of the main types](https://github.com/FuelLabs/fuel-core/pull/838).
 - Reviewed nearly 1,000 PRs ([fuel-core](https://github.com/FuelLabs/fuel-core/pulls?q=is%3Apr+reviewed-by%3Axgreenx+-author%3Axgreenx+-author%3Aapp%2Fdependabot+-author%3Aapp%2Fgithub-actions+-author%3Aapp%2Ffuel-service-user), [fuel-vm](https://github.com/FuelLabs/fuel-vm/pulls?q=is%3Apr+reviewed-by%3Axgreenx+-author%3Axgreenx+-author%3Aapp%2Fdependabot+-author%3Aapp%2Fgithub-actions+-author%3Aapp%2Ffuel-service-user)).
 
-**Own project** _(September 2026 – now)_: co-founded [handles.link](https://handles.link), which sends crypto to an X, Google or GitHub handle. Designed the initial protocol, did the infrastructure, and reviewed most of the stuff in the contracts and the indexer. We launched it in December 2026. Now I am finishing the technical part of the next product, and my co-founder takes over everything. I can start a new job in 2–4 weeks, and after that I don't work on this project anymore.
+**Own project** _(September 2026 – now)_: co-founder of [handles.link](https://handles.link). It turns the handle that you already have on X, Google, GitHub or Telegram into a payment address, so you send crypto to a name and not to `0x71c…394E`.
+
+- You can pay a person who has no wallet yet. The money waits in a smart contract until they link their handle, and we never hold it.
+- The owner proves the account with a zero-knowledge proof that is made right in the browser. No new name, no app and no seed phrase.
+- It works on 10 networks, Ethereum, Base and Arbitrum among them, and through ENS a handle also works in wallets that never heard about us.
+
+We launched it in December 2026. I designed the initial protocol, do the infrastructure and review most of the contracts and the indexer. Now I work on it full time and build the next product on top of it.
 
 **Rust Core Blockchain Developer** [Supercolony](https://supercolony.net) _(April 2021 – August 2022)_
 
